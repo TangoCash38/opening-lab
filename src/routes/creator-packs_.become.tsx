@@ -10,7 +10,7 @@ export const Route = createFileRoute("/creator-packs_/become")({
       { name: "robots", content: "noindex, nofollow" },
       {
         name: "description",
-        content: "Sample preview of the Opening Lab creator programme. The application form is not sent.",
+        content: "Become a creator on Opening Lab. Sign in, choose the name on your packs, and submit a pack for review.",
       },
     ],
   }),

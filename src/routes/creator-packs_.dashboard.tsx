@@ -10,7 +10,7 @@ export const Route = createFileRoute("/creator-packs_/dashboard")({
       { name: "robots", content: "noindex, nofollow" },
       {
         name: "description",
-        content: "Sample creator dashboard. In review and live badges stay on this device.",
+        content: "Your creator packs. A pack in review stays visible only to you until Opening Lab approves it.",
       },
     ],
   }),

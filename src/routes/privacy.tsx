@@ -78,9 +78,9 @@ function Privacy() {
 
       <LegalSection title="Creator packs">
         <p>
-          Creator packs are not on the home screen yet. If you open those
-          pages and submit a pack, we already store what you send, so this
-          section applies now.
+          Creator packs are in a test period and linked from the home screen.
+          If you submit a pack, we store what you send, so this section
+          applies now.
         </p>
         <ul className="list-disc space-y-1 pl-5">
           <li>The public name you choose for your packs.</li>

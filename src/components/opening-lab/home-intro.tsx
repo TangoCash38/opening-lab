@@ -86,11 +86,11 @@ export function LandingHome({
   const { subscribed } = useUnlocks();
   const showBuyAll = canPurchaseBuyAll() && !subscribed;
   const [showLessons, setShowLessons] = useState(LESSONS_ENABLED);
-  const [showCreatorPacks, setShowCreatorPacks] = useState(false);
+  const [showCreatorPacks, setShowCreatorPacks] = useState(() => creatorPacksPreviewEnabled());
   const previewTaps = useRef<number[]>([]);
   useLayoutEffect(() => {
     setShowLessons(LESSONS_ENABLED && !isPlayApp());
-    setShowCreatorPacks(creatorPacksPreviewEnabled());
+    setShowCreatorPacks(creatorPacksPreviewEnabled() && !isPlayApp());
   }, []);
   const onWordmarkClick = () => {
     if (!isPlayApp()) return;
@@ -217,7 +217,7 @@ export function LandingHome({
                   className="landing-puzzle-card"
                   data-creator-packs-entry
                 >
-                  <span className="landing-puzzle-kicker">{t("Sample preview")}</span>
+                  <span className="landing-puzzle-kicker">{t("Test period")}</span>
                   <span className="landing-puzzle-title">{t("Creator packs")}</span>
                   <span className="landing-puzzle-note">
                     {t("A pack, a puzzle, or a game, under your own name.")}

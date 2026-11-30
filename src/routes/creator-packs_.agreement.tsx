@@ -10,7 +10,7 @@ export const Route = createFileRoute("/creator-packs_/agreement")({
       { name: "robots", content: "noindex, nofollow" },
       {
         name: "description",
-        content: "Creator agreement for Opening Lab packs. Private until the programme opens.",
+        content: "Creator agreement for Opening Lab packs.",
       },
     ],
   }),

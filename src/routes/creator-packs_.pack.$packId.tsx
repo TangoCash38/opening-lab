@@ -10,7 +10,7 @@ export const Route = createFileRoute("/creator-packs_/pack/$packId")({
       { name: "robots", content: "noindex, nofollow" },
       {
         name: "description",
-        content: "Sample creator pack. Line 1 is shown. Lines 2 to 10 are locked. Buying is preview only.",
+        content: "A creator pack on Opening Lab. The first line is free to try. Buying unlocks the rest.",
       },
     ],
   }),

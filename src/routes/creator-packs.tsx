@@ -10,7 +10,7 @@ export const Route = createFileRoute("/creator-packs")({
       { name: "robots", content: "noindex, nofollow" },
       {
         name: "description",
-        content: "Sample preview of creator packs. Fictional coaches and packs. Not for sale.",
+        content: "Creator packs on Opening Lab. Approved packs can be browsed and bought. The programme is in a test period.",
       },
     ],
   }),
