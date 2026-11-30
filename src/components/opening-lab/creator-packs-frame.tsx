@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { creatorInitials, type CreatorHue } from "@/data/creator-packs-demo";
 import { initBoardTheme } from "@/lib/board-theme";
 import { creatorPacksRoutesOpen } from "@/lib/creator-packs-flag";
+import { CREATOR_PACKS_HELP_EMAIL } from "@/lib/creator-packs-help";
 import { initColorScheme } from "@/lib/color-scheme";
 import { I18nProvider, useT } from "@/lib/i18n";
 
@@ -56,7 +57,7 @@ function CreatorPacksClosed() {
         </Link>
         <h1 className="creator-packs-title">Not on the live site</h1>
         <p className="creator-packs-lede">
-          This preview stays off Opening Lab. The live packs are unchanged.
+          This preview stays off Opening Lab. The live learning packs are unchanged.
         </p>
       </div>
     </main>
@@ -71,17 +72,20 @@ function CreatorPacksFrame({ current, children }: RouteProps) {
         <Link to="/" className="creator-packs-back">
           {t("← Back")}
         </Link>
-        <p className="creator-packs-kicker">Private preview</p>
-        <p className="creator-packs-sample" data-creator-packs-sample>
-          These pages stay off the home screen until Opening Lab opens them. Approved packs can be bought here.
-        </p>
-        <nav className="creator-packs-nav" aria-label="Creator packs preview">
+        <aside className="creator-packs-test" data-creator-packs-test role="note">
+          <p className="creator-packs-kicker">Test period</p>
+          <p>
+            Creator learning packs are in a test period. Things may change while we fine-tune them. Questions?{" "}
+            <a href={`mailto:${CREATOR_PACKS_HELP_EMAIL}`}>{CREATOR_PACKS_HELP_EMAIL}</a>
+          </p>
+        </aside>
+        <nav className="creator-packs-nav" aria-label="Creator learning packs">
           <Link
             to="/creator-packs"
             className={current === "browse" ? "is-on" : undefined}
             data-creator-nav="browse"
           >
-            Packs
+            Learning packs
           </Link>
           <Link
             to="/creator-packs/become"
@@ -95,14 +99,14 @@ function CreatorPacksFrame({ current, children }: RouteProps) {
             className={current === "editor" ? "is-on" : undefined}
             data-creator-nav="editor"
           >
-            Pack editor
+            Learning pack editor
           </Link>
           <Link
             to="/creator-packs/dashboard"
             className={current === "dashboard" ? "is-on" : undefined}
             data-creator-nav="dashboard"
           >
-            Your packs
+            Your learning packs
           </Link>
           <Link
             to="/creator-packs/ratings"

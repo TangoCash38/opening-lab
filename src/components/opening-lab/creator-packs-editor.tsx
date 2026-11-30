@@ -372,7 +372,7 @@ export function CreatorPacksEditor() {
       return;
     }
     const draft = {
-      name: packName.trim() || publishLines[0]?.name || "Your pack",
+      name: packName.trim() || publishLines[0]?.name || "Your learning pack",
       blurb,
       suggestedPrice: price,
       lines: publishLines.map((line) => ({
@@ -394,7 +394,7 @@ export function CreatorPacksEditor() {
       if (!result.ok) {
         setPriceError(
           result.status === 401
-            ? "Sign in, then submit the pack again."
+            ? "Sign in, then submit the learning pack again."
             : result.error,
         );
         return;
@@ -480,7 +480,7 @@ export function CreatorPacksEditor() {
       <h1 className="creator-packs-title">Create your own Opening Lab style drill</h1>
       <p className="creator-packs-lede">
         Three steps. Set the position, play the moves, then see the drill or the walk-through a player would get.
-        You do not have to start from an opening. When you submit, Opening Lab saves the pack. You can see it
+        You do not have to start from an opening. When you submit, Opening Lab saves the learning pack. You can see it
         straight away. Other players see it only after it is approved.
       </p>
       <p className="creator-packs-note">
@@ -489,7 +489,7 @@ export function CreatorPacksEditor() {
       {publishStep === "idle" ? (
         <>
           <label className="creator-packs-field">
-            <span>Pack name</span>
+            <span>Learning pack name</span>
             <input
               value={packName}
               onChange={(event) => setPackName(event.target.value)}
@@ -554,7 +554,7 @@ export function CreatorPacksEditor() {
       </ol>
       {publishStep === "idle" && savedLines.length > 0 ? (
         <section data-creator-saved-lines>
-          <h2 className="creator-packs-subhead">Lines in this pack</h2>
+          <h2 className="creator-packs-subhead">Lines in this learning pack</h2>
           <p className="creator-packs-note">Each saved line keeps the position it started from.</p>
           <ul className="creator-kept-list">
             {savedLines.map((line) => (
@@ -902,7 +902,7 @@ export function CreatorPacksEditor() {
             >
               <span className="creator-pack-name">Turn it into a drill</span>
               <span className="creator-pack-bio">
-                Practice with a hint, then Test with none. The same drill style as an Opening Lab pack, playable here.
+                Practice with a hint, then Test with none. The same drill style as the rest of Opening Lab, playable here.
               </span>
             </button>
             <button
@@ -980,7 +980,7 @@ export function CreatorPacksEditor() {
         <section className="creator-publish-reminder" data-creator-price>
           <h2>How much to charge?</h2>
           <p>
-            You set the price. Free keeps the pack open. Or choose an amount. Opening Lab reviews every pack and may adjust the price or the writing before anyone else can buy it.
+            You set the price. Free keeps the learning pack open. Or choose an amount. Opening Lab reviews it and may adjust the price or the writing before anyone else can buy it.
           </p>
           <p>You keep 70% of every sale. Opening Lab keeps 30%. Players buy on Opening Lab&apos;s website or in the app.</p>
           <CreatorPromoteNote />
@@ -990,7 +990,7 @@ export function CreatorPacksEditor() {
               value={blurb}
               onChange={(event) => setBlurb(event.target.value)}
               rows={3}
-              placeholder="Optional. What this pack is for."
+              placeholder="Optional. What this learning pack is for."
               data-creator-blurb
             />
           </label>
@@ -1011,7 +1011,7 @@ export function CreatorPacksEditor() {
               }}
             >
               <span className="creator-pack-name">Free</span>
-              <span className="creator-pack-bio">Players can open the whole pack without paying.</span>
+              <span className="creator-pack-bio">Players can open the whole learning pack without paying.</span>
             </button>
             <button
               type="button"
@@ -1071,7 +1071,7 @@ export function CreatorPacksEditor() {
           ) : null}
           {priceMode === "priced" && !payoutsReady ? (
             <p className="creator-packs-check" data-creator-payout-prompt>
-              A priced pack is paid once payouts are set up. You can still submit now, and set them up when you are
+              A priced learning pack is paid once payouts are set up. You can still submit now, and set them up when you are
               ready. <Link to="/creator-packs/dashboard">Set up payouts</Link>
             </p>
           ) : null}
@@ -1096,7 +1096,7 @@ export function CreatorPacksEditor() {
             disabled={submitting || !accepted}
             onClick={submitPack}
           >
-            {submitting ? "Saving…" : "Submit pack"}
+            {submitting ? "Saving…" : "Submit learning pack"}
           </button>
         </section>
       ) : null}
@@ -1105,9 +1105,9 @@ export function CreatorPacksEditor() {
         <section className="creator-publish-reminder" role="status" data-creator-submitted>
           <h2>Submitted</h2>
           <p>
-            Your pack is live for you to see. Opening Lab will check it over and set it live for everyone shortly.
+            Your learning pack is live for you to see. Opening Lab will check it over and set it live for everyone shortly.
           </p>
-          <p className="creator-packs-note">Opening Lab saves the pack for review. You can open it from your packs.</p>
+          <p className="creator-packs-note">Opening Lab saves the learning pack for review. You can open it from your learning packs.</p>
           <article className="creator-pack-card" data-creator-own-pack={submitted.id}>
             <div className="maker-badge-row">
               <span className="creator-pack-name">{submitted.name}</span>
@@ -1120,7 +1120,7 @@ export function CreatorPacksEditor() {
             <p className="creator-only-note">Visible only to you</p>
           </article>
           <Link to="/creator-packs/dashboard" className="creator-packs-primary creator-packs-primary-link">
-            See your packs
+            See your learning packs
           </Link>
         </section>
       ) : null}

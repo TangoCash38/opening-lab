@@ -72,7 +72,7 @@ export function CreatorPacksAdmin() {
         setErrors((current) => ({ ...current, [pack.id]: result.error }));
         return;
       }
-      setNotes((current) => ({ ...current, [pack.id]: "Approved. The creator can see this pack, and any change you made." }));
+      setNotes((current) => ({ ...current, [pack.id]: "Approved. The creator can see this learning pack, and any change you made." }));
       setErrors((current) => ({ ...current, [pack.id]: null }));
       load();
     });
@@ -93,9 +93,9 @@ export function CreatorPacksAdmin() {
   return (
     <div data-creator-packs-admin>
       <p className="creator-packs-kicker">For Sean</p>
-      <h1 className="creator-packs-title">Pack review</h1>
+      <h1 className="creator-packs-title">Learning pack review</h1>
       <p className="creator-packs-lede">
-        The creator set the price. You can edit the title, the description, the lines and the price, then approve. The creator's price is already filled in. If you change the price or the writing, they see a short note on Your packs.
+        The creator set the price. You can edit the title, the description, the lines and the price, then approve. The creator's price is already filled in. If you change the price or the writing, they see a short note on Your learning packs.
       </p>
       {gate ? (
         <div className="creator-packs-form" role="alert">
@@ -107,7 +107,7 @@ export function CreatorPacksAdmin() {
       ) : null}
       {!ready && !gate ? <p className="creator-packs-note">Loading the review desk…</p> : null}
       {ready && !gate && packs.length === 0 ? (
-        <p className="creator-packs-note">No packs are waiting.</p>
+        <p className="creator-packs-note">No learning packs are waiting.</p>
       ) : null}
       <div className="creator-packs-grid">
         {packs.map((pack) => (
@@ -235,7 +235,7 @@ export function CreatorPacksAdmin() {
               ))}
             </div>
             <Link to="/creator-packs/pack/$packId" params={{ packId: pack.id }}>
-              Open the pack
+              Open the learning pack
             </Link>
             {errors[pack.id] ? (
               <p className="creator-packs-error" role="alert">

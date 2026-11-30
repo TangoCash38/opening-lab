@@ -7604,7 +7604,7 @@ html[data-coach-compact] .train-layout--coach .train-below > .mt-4 > button {
   }
 }
 
-/* Creator Packs preview. Same paper, type and cards as the landing. */
+/* Creator packs. Same paper, type and cards as the landing. */
 .landing-creator-packs {
   margin: 0;
   width: 100%;
@@ -8210,11 +8210,44 @@ html[data-color-scheme="light"] .creator-packs {
   background: color-mix(in srgb, var(--color-accent) 12%, var(--color-bg-elevated));
 }
 
+.creator-packs-test {
+  margin-top: 0.85rem;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid color-mix(in srgb, #2f5d50 32%, var(--color-border));
+  border-radius: 1rem;
+  background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-card);
+}
+
+.creator-packs-test .creator-packs-kicker {
+  margin-top: 0;
+}
+
+.creator-packs-test p:last-child {
+  margin: 0.35rem 0 0;
+  color: var(--color-fg-muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.creator-packs-test a {
+  color: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 html[data-color-scheme="dark"] .creator-packs-kicker,
 html[data-color-scheme="dark"] .creator-pack-price,
 html[data-color-scheme="dark"] .creator-pack-badge,
-html[data-color-scheme="dark"] .creator-packs-primary {
+html[data-color-scheme="dark"] .creator-packs-primary,
+html[data-color-scheme="dark"] .creator-packs-test .creator-packs-kicker {
   color: #e7f3ec;
+}
+
+html[data-color-scheme="dark"] .creator-packs-test {
+  border-color: color-mix(in srgb, #e7f3ec 22%, var(--color-border));
+  background: color-mix(in srgb, #2f6a58 16%, var(--color-bg-elevated));
 }
 
 html[data-color-scheme="dark"] .creator-packs-primary {

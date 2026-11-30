@@ -28,21 +28,27 @@ const getPaid = src("src/components/opening-lab/creator-packs-get-paid.tsx");
 const status = src("src/components/opening-lab/creator-packs-status.tsx");
 const vite = src("vite.config.ts");
 
-test("creator packs stay off production and the live hosts", () => {
-  assert.match(flag, /openinglab\.co\.uk/);
-  assert.match(flag, /www\.openinglab\.co\.uk/);
-  assert.match(flag, /opening-lab-xi\.vercel\.app/);
-  assert.match(flag, /opening-lab-tango6\.vercel\.app/);
-  assert.match(flag, /vercelEnv === "production"/);
+test("creator packs are public unless explicitly switched off", () => {
   assert.match(flag, /VITE_CREATOR_PACKS/);
-  assert.match(flag, /flag === "0"/);
+  assert.match(flag, /value === "0"/);
   assert.match(flag, /export function creatorPacksRoutesEnabled/);
-  assert.match(vite, /creatorPacksEnvPlugin/);
-  assert.match(vite, /VERCEL_ENV/);
-  assert.match(flag, /__VERCEL_ENV__/);
+  assert.doesNotMatch(flag, /vercelEnv === "production"/);
+  assert.doesNotMatch(flag, /__VERCEL_ENV__/);
+  assert.doesNotMatch(vite, /creatorPacksEnvPlugin/);
   assert.match(frame, /creatorPacksRoutesOpen/);
   assert.doesNotMatch(frame, /creatorPacksPreviewEnabled/);
+  assert.match(frame, /data-creator-packs-test/);
+  assert.match(frame, /Creator learning packs are in a test period/);
+  assert.match(frame, /Things may change while we fine-tune them/);
+  assert.match(frame, /CREATOR_PACKS_HELP_EMAIL/);
+  assert.doesNotMatch(frame, /Private preview/);
+  assert.doesNotMatch(frame, /—|–/);
   assert.match(landing, /creatorPacksPreviewEnabled/);
+  assert.match(landing, /creatorPacksPreviewEnabled\(\) && !isPlayApp\(\)/);
+  const menu = src("src/components/opening-lab/landing-menu.tsx");
+  assert.match(menu, /data-menu-creator-packs/);
+  assert.match(menu, /to="\/creator-packs"/);
+  assert.match(menu, /creatorPacksPreviewEnabled\(\) && !isPlayApp\(\)/);
   const run = spawnSync(
     process.execPath,
     [
@@ -51,17 +57,18 @@ test("creator packs stay off production and the live hosts", () => {
       "-e",
       `
         import { creatorPacksPreviewDecision, creatorPacksRoutesEnabled } from "./src/lib/creator-packs-flag.ts";
-        const live = { vercelEnv: "production", hostname: "openinglab.co.uk", dev: false, flag: undefined };
-        const www = { vercelEnv: "production", hostname: "www.openinglab.co.uk", dev: false, flag: "1" };
-        const alias = { vercelEnv: "production", hostname: "opening-lab-xi.vercel.app", dev: false, flag: undefined };
-        const preview = { vercelEnv: "preview", hostname: "opening-lab-git-cursor-creator-packs-preview-cd48-tango6.vercel.app", dev: false, flag: undefined };
-        if (creatorPacksPreviewDecision(live) !== false) process.exit(2);
-        if (creatorPacksPreviewDecision(www) !== false) process.exit(3);
-        if (creatorPacksPreviewDecision(alias) !== false) process.exit(4);
-        if (creatorPacksPreviewDecision(preview) !== true) process.exit(5);
-        if (creatorPacksRoutesEnabled(undefined) !== true) process.exit(6);
-        if (creatorPacksRoutesEnabled("0") !== false) process.exit(7);
-        if (creatorPacksRoutesEnabled("false") !== false) process.exit(8);
+        const live = { flag: undefined };
+        const forcedOn = { flag: "1" };
+        const preview = { flag: undefined };
+        if (creatorPacksPreviewDecision(live) !== true) process.exit(2);
+        if (creatorPacksPreviewDecision(forcedOn) !== true) process.exit(3);
+        if (creatorPacksPreviewDecision(preview) !== true) process.exit(4);
+        if (creatorPacksPreviewDecision({ flag: "0" }) !== false) process.exit(5);
+        if (creatorPacksPreviewDecision({ flag: "false" }) !== false) process.exit(6);
+        if (creatorPacksRoutesEnabled(undefined) !== true) process.exit(7);
+        if (creatorPacksRoutesEnabled("0") !== false) process.exit(8);
+        if (creatorPacksRoutesEnabled("false") !== false) process.exit(9);
+        if (creatorPacksRoutesEnabled("1") !== true) process.exit(10);
       `,
     ],
     { cwd: root, encoding: "utf8" },
@@ -80,13 +87,14 @@ test("creator pack routes are noindex and are not in a sitemap", () => {
   assert.doesNotMatch(src("vercel.json"), /sitemap/i);
 });
 
-test("home entry is gated and does not alter the live pack grid", () => {
+test("home entry is public on the website and does not alter the live pack grid", () => {
   assert.match(landing, /creatorPacksPreviewEnabled/);
   assert.match(landing, /showCreatorPacks \?/);
   assert.match(landing, /data-creator-packs-entry/);
   assert.match(landing, /to="\/creator-packs"/);
-  assert.match(landing, /Sample preview/);
-  assert.match(landing, /Creator packs/);
+  assert.match(landing, /Test period/);
+  assert.doesNotMatch(landing, /Sample preview/);
+  assert.match(landing, /Creator learning packs/);
   assert.match(landing, /data-open-pack=\{pack\.id\}/);
   assert.doesNotMatch(landing, /stripe|checkout|play-billing|PlayBilling/i);
   const memory = landing.indexOf("data-landing-square-memory");
@@ -107,7 +115,7 @@ test("sample catalogue is fictional, ten lines, and not wired to payments", () =
   assert.match(demo, /mode: "drill"/);
   assert.match(browse, /\{pack\.badge\}/);
   assert.match(pack, /index > 0/);
-  assert.match(pack, /Buy this pack/);
+  assert.match(pack, /Buy this learning pack/);
   assert.match(pack, /data-creator-buy/);
   assert.match(pack, /No payment is taken/);
   assert.match(pack, /CreatorPackStudy/);
@@ -119,7 +127,7 @@ test("sample catalogue is fictional, ten lines, and not wired to payments", () =
   assert.match(become, /Opening Lab reviews/);
   assert.match(become, /Players buy on Opening Lab/);
   assert.match(become, /CreatorPromoteNote/);
-  assert.match(src("src/components/opening-lab/creator-packs-promote.tsx"), /Promote your packs/);
+  assert.match(src("src/components/opening-lab/creator-packs-promote.tsx"), /Promote your learning packs/);
   assert.match(become, /website or in the app/);
   assert.doesNotMatch(become, /Where players know/);
   assert.doesNotMatch(become, /data-creator-field="known"/);
@@ -139,7 +147,7 @@ test("sample catalogue is fictional, ten lines, and not wired to payments", () =
   assert.match(editor, /data-creator-comment/);
   assert.match(editor, /data-creator-next/);
   assert.match(editor, /e2e4/);
-  assert.match(editor, /Opening Lab saves the pack/);
+  assert.match(editor, /Opening Lab saves the learning pack/);
   assert.match(study, /data-creator-study-mode="walk"/);
   assert.match(study, /data-creator-study-mode="drill"/);
   assert.match(study, /data-creator-walk-comment/);
@@ -168,7 +176,7 @@ test("sample catalogue is fictional, ten lines, and not wired to payments", () =
   assert.match(editor, /data-creator-add-line/);
   assert.match(editor, /How much to charge\?/);
   assert.match(editor, /data-creator-price/);
-  assert.match(editor, /Your pack is live for you to see/);
+  assert.match(editor, /Your learning pack is live for you to see/);
   assert.match(editor, /Visible only to you/);
   assert.match(editor, /status="review"/);
   assert.match(status, /In review/);

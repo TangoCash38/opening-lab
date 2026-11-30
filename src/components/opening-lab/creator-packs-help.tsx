@@ -27,7 +27,7 @@ export function CreatorPacksHelp() {
     }
     setError(null);
     const body = `Name: ${fields.name.trim()}\nEmail: ${fields.email.trim()}\n\n${fields.message.trim()}`;
-    const href = `mailto:${CREATOR_PACKS_HELP_EMAIL}?subject=${encodeURIComponent("Creator packs help")}&body=${encodeURIComponent(body)}`;
+    const href = `mailto:${CREATOR_PACKS_HELP_EMAIL}?subject=${encodeURIComponent("Creator learning packs help")}&body=${encodeURIComponent(body)}`;
     setOpened(true);
     window.location.href = href;
   };

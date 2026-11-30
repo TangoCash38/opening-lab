@@ -58,8 +58,8 @@ export function CreatorPublicProfile({ creatorId }: { creatorId: string }) {
           {bio ? <p className="creator-pack-bio">{bio}</p> : null}
         </div>
       </div>
-      <p className="creator-packs-note">Live packs only. A pack in review stays with the creator.</p>
-      {packs.length === 0 ? <p className="creator-packs-note">No live packs from this creator yet.</p> : null}
+      <p className="creator-packs-note">Live learning packs only. A learning pack in review stays with the creator.</p>
+      {packs.length === 0 ? <p className="creator-packs-note">No live learning packs from this creator yet.</p> : null}
       <div className="creator-packs-grid">
         {packs.map((pack) => (
           <Link

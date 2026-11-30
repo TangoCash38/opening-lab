@@ -6,11 +6,11 @@ export const Route = createFileRoute("/creator-packs_/editor")({
   component: CreatorPacksEditorRoute,
   head: () => ({
     meta: [
-      { title: "Pack editor · Opening Lab" },
+      { title: "Learning pack editor · Opening Lab" },
       { name: "robots", content: "noindex, nofollow" },
       {
         name: "description",
-        content: "Sample pack editor. Move comments, Drill or Walk-through, and publish stay on this page. Nothing is stored.",
+        content: "Create a learning pack. Set a position, add lines, and submit it for review.",
       },
     ],
   }),

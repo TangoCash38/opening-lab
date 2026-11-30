@@ -38,24 +38,24 @@ export function CreatorPacksBecome() {
       <p className="creator-packs-kicker">Become a creator</p>
       <h1 className="creator-packs-title">Create your own Opening Lab style drill</h1>
       <p className="creator-packs-lede">
-        Build your pack on Opening Lab, put your name on it, and set a price. Opening Lab reviews every pack before other
+        Build a learning pack on Opening Lab, put your name on it, and set a price. Opening Lab reviews it before other
         players can see it. Players buy on the website or in the app, and you keep 70% of every sale.
       </p>
       <ul className="creator-packs-points">
         <li>
           <h2>Build it on Opening Lab</h2>
           <p>
-            Set a starting position, play the moves, then turn them into a drill or a walk-through. You do not have to start from an opening. Place the pieces, or paste a FEN from the middle of a real game, then lock it in. A pack can hold several lines, and each line can start from its own position.
+            Set a starting position, play the moves, then turn them into a drill or a walk-through. You do not have to start from an opening. Place the pieces, or paste a FEN from the middle of a real game, then lock it in. A learning pack can hold several lines, and each line can start from its own position.
           </p>
         </li>
         <li>
-          <h2>Your name on the pack</h2>
+          <h2>Your name on the learning pack</h2>
           <p>The card carries your name and the lines you wrote. You decide what goes in.</p>
         </li>
         <li>
           <h2>You set the price</h2>
           <p>
-            You set the price. Free, or an amount you choose. Opening Lab reviews every pack and may adjust the price
+            You set the price. Free, or an amount you choose. Opening Lab reviews every learning pack and may adjust the price
             or the writing before anyone else can buy it.
           </p>
         </li>
@@ -77,7 +77,7 @@ export function CreatorPacksBecome() {
         <Link to="/creator-packs/agreement" data-creator-agreement-link>
           Read the creator agreement
         </Link>{" "}
-        before you submit a pack. You will be asked to accept it.
+        before you submit a learning pack. You will be asked to accept it.
       </p>
       <CreatorPromoteNote />
 
@@ -132,16 +132,16 @@ export function CreatorPacksBecome() {
       {!isPending && user && thanks ? (
         <div className="creator-packs-thanks" role="status" data-creator-thanks>
           <h2>Your name is saved</h2>
-          <p>Your name is saved on your Opening Lab account. You can build a pack whenever you are ready.</p>
+          <p>Your name is saved on your Opening Lab account. You can build a learning pack whenever you are ready.</p>
           <Link to="/creator-packs/editor" className="creator-packs-primary creator-packs-primary-link">
-            Open the pack editor
+            Open the learning pack editor
           </Link>
         </div>
       ) : null}
 
       {!isPending && user && !thanks ? (
         <form className="creator-packs-form" onSubmit={submit} noValidate data-creator-apply>
-          <h2 className="creator-packs-subhead">Your name on the packs</h2>
+          <h2 className="creator-packs-subhead">Your name on the learning packs</h2>
           <p className="creator-packs-note">
             Signed in as {user.primaryEmail || user.displayName || "your account"}. This name is what players see. It
             is not a password, and it is not sent to a bank.

@@ -59,7 +59,7 @@ export function CreatorGetPaid({ paymentsEnabled, payoutsReady, returned }: Prop
       {!paymentsEnabled ? (
         <p className="creator-packs-note" role="status" data-creator-payout-notice>
           Payouts are not switched on in this preview yet. Opening Lab still needs its Stripe secret key, and Connect
-          turned on. You can submit a pack before that is ready.
+          turned on. You can submit a learning pack before that is ready.
         </p>
       ) : null}
       {payoutsReady ? (

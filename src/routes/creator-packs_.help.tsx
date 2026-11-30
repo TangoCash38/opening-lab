@@ -10,7 +10,7 @@ export const Route = createFileRoute("/creator-packs_/help")({
       { name: "robots", content: "noindex, nofollow" },
       {
         name: "description",
-        content: "A sample help note for creator packs. It opens an email and is not stored.",
+        content: "Help with creator learning packs. The form opens an email and is not stored.",
       },
     ],
   }),

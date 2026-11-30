@@ -2,6 +2,7 @@ import { useEffect, useId, useLayoutEffect, useState } from "react";
 import { Menu } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { useOverlayHistory } from "@/hooks/use-overlay-history";
+import { creatorPacksPreviewEnabled } from "@/lib/creator-packs-flag";
 import { openLegalDocument } from "@/lib/legal-nav";
 import { isPlayApp } from "@/lib/play-app";
 import {
@@ -27,12 +28,14 @@ export function LandingMenu({ onCreateOwn, onReport, onSupport, onFeedback }: Pr
   const titleId = useId();
   const [scheme, setScheme] = useState<ColorScheme>("dark");
   const [onWebsite, setOnWebsite] = useState(false);
+  const [showCreatorPacks, setShowCreatorPacks] = useState(false);
 
   useOverlayHistory(open, () => setOpen(false), "landing-menu");
 
   useLayoutEffect(() => {
     setScheme(getColorScheme());
     setOnWebsite(!isPlayApp());
+    setShowCreatorPacks(creatorPacksPreviewEnabled() && !isPlayApp());
     return subscribeColorScheme(() => setScheme(getColorScheme()));
   }, []);
 
@@ -85,20 +88,35 @@ export function LandingMenu({ onCreateOwn, onReport, onSupport, onFeedback }: Pr
             </h2>
             <div className="flex flex-col gap-1.5">
               {onWebsite ? (
-                <Link
-                  to="/grandmaster-vision"
-                  className="home-menu-item no-underline"
-                  data-menu-vision
-                  onClick={(event) => {
-                    // Closing the sheet pops the overlay history entry and
-                    // undoes a client navigation. Load the page directly
-                    // and leave the sheet mounted until unload.
-                    event.preventDefault();
-                    window.location.assign("/grandmaster-vision");
-                  }}
-                >
-                  Grandmaster Vision
-                </Link>
+                <>
+                  <Link
+                    to="/grandmaster-vision"
+                    className="home-menu-item no-underline"
+                    data-menu-vision
+                    onClick={(event) => {
+                      // Closing the sheet pops the overlay history entry and
+                      // undoes a client navigation. Load the page directly
+                      // and leave the sheet mounted until unload.
+                      event.preventDefault();
+                      window.location.assign("/grandmaster-vision");
+                    }}
+                  >
+                    Grandmaster Vision
+                  </Link>
+                  {showCreatorPacks ? (
+                    <Link
+                      to="/creator-packs"
+                      className="home-menu-item no-underline"
+                      data-menu-creator-packs
+                      onClick={(event) => {
+                        event.preventDefault();
+                        window.location.assign("/creator-packs");
+                      }}
+                    >
+                      Creator learning packs
+                    </Link>
+                  ) : null}
+                </>
               ) : null}
               <button
                 type="button"

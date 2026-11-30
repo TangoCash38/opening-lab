@@ -61,7 +61,7 @@ export function validateCreatorPack(
   input: unknown,
 ): { ok: true; pack: CreatorPackDraft } | { ok: false; error: string } {
   if (!input || typeof input !== "object") {
-    return { ok: false, error: "The pack could not be read." };
+    return { ok: false, error: "The learning pack could not be read." };
   }
   const body = input as {
     name?: unknown;
@@ -71,7 +71,7 @@ export function validateCreatorPack(
   };
   const name = clean(body.name, MAX_NAME);
   if (!name || name.length < 2) {
-    return { ok: false, error: "Give the pack a name." };
+    return { ok: false, error: "Give the learning pack a name." };
   }
   const blurb = clean(body.blurb ?? "", MAX_BLURB);
   if (blurb === null) {
@@ -89,7 +89,7 @@ export function validateCreatorPack(
     return { ok: false, error: "Add at least one line." };
   }
   if (body.lines.length > MAX_LINES) {
-    return { ok: false, error: "A pack can hold up to 24 lines." };
+    return { ok: false, error: "A learning pack can hold up to 24 lines." };
   }
 
   const lines: CreatorLineDraft[] = [];
@@ -153,12 +153,12 @@ export function validateCreatorProfile(input: unknown):
   | { ok: true; displayName: string; bio: string }
   | { ok: false; error: string } {
   if (!input || typeof input !== "object") {
-    return { ok: false, error: "Add the name you want on your packs." };
+    return { ok: false, error: "Add the name you want on your learning packs." };
   }
   const body = input as { displayName?: unknown; bio?: unknown };
   const displayName = clean(body.displayName, 60);
   if (!displayName || displayName.length < 2) {
-    return { ok: false, error: "Add the name you want on your packs." };
+    return { ok: false, error: "Add the name you want on your learning packs." };
   }
   const bio = clean(body.bio ?? "", 280);
   if (bio === null) return { ok: false, error: "Keep the note about you shorter." };

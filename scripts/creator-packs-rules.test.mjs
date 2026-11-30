@@ -22,7 +22,7 @@ test("creator agreement is private, linked, and required before submit", () => {
   assert.match(page, /Stripe Connect/);
   assert.match(page, /once a month/);
   assert.match(page, /you own the lines/);
-  assert.match(page, /may send a pack back, or remove it/);
+  assert.match(page, /may send a learning pack back, or remove it/);
   assert.match(page, /share of that refund is reversed/);
   assert.match(page, /Tax on your share is your responsibility/);
   assert.match(page, /checked by a solicitor/);

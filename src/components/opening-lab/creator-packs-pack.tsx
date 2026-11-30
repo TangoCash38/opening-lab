@@ -60,7 +60,7 @@ export function CreatorPacksPack({ packId }: { packId: string }) {
     if (params.get("paid") === "1" && sessionId) {
       void confirmCreatorCheckout(sessionId).then((result) => {
         if (cancelled) return;
-        setBuyNote(result.ok ? "Payment received. This pack is unlocked." : result.error);
+        setBuyNote(result.ok ? "Payment received. This learning pack is unlocked." : result.error);
         window.history.replaceState(null, "", window.location.pathname);
         if (result.ok) load();
       });
@@ -75,17 +75,17 @@ export function CreatorPacksPack({ packId }: { packId: string }) {
   if (missing) {
     return (
       <div data-creator-pack-missing>
-        <h1 className="creator-packs-title">This pack is not available</h1>
+        <h1 className="creator-packs-title">This learning pack is not available</h1>
         <p className="creator-packs-lede">{error || "It may still be in review, or the address is wrong."}</p>
         <Link to="/creator-packs" className="creator-packs-primary creator-packs-primary-link">
-          Back to creator packs
+          Back to creator learning packs
         </Link>
       </div>
     );
   }
 
   if (!pack) {
-    return <p className="creator-packs-note">Loading this pack…</p>;
+    return <p className="creator-packs-note">Loading this learning pack…</p>;
   }
 
   const active = pack.lines[lineIndex] ?? pack.lines[0];
@@ -98,7 +98,7 @@ export function CreatorPacksPack({ packId }: { packId: string }) {
       return;
     }
     if (!pack.payoutsReady) {
-      setBuyNote("This creator is still setting up payouts. You cannot buy this pack yet.");
+      setBuyNote("This creator is still setting up payouts. You cannot buy this learning pack yet.");
       return;
     }
     setBusy(true);
@@ -118,7 +118,7 @@ export function CreatorPacksPack({ packId }: { packId: string }) {
 
   return (
     <article data-creator-pack-page={pack.id}>
-      <p className="creator-packs-kicker">Creator pack</p>
+      <p className="creator-packs-kicker">Creator learning pack</p>
       <h1 className="creator-packs-title">{pack.name}</h1>
       <div className="creator-pack-person creator-pack-person--profile">
         <CreatorAvatar name={pack.creatorName} hue={hueFor(pack.creatorName)} />
@@ -147,7 +147,7 @@ export function CreatorPacksPack({ packId }: { packId: string }) {
           side={active.fen.split(" ")[1] === "b" ? "b" : "w"}
         />
       ) : (
-        <p className="creator-packs-note">Buy the pack to open this line in the trainer.</p>
+        <p className="creator-packs-note">Buy the learning pack to open this line in the trainer.</p>
       )}
       {pack.blurb ? <p className="creator-packs-lede">{pack.blurb}</p> : null}
       <div className="creator-pack-buybox">
@@ -165,7 +165,7 @@ export function CreatorPacksPack({ packId }: { packId: string }) {
             disabled={busy}
             onClick={buy}
           >
-            {busy ? "Opening checkout…" : "Buy this pack"}
+            {busy ? "Opening checkout…" : "Buy this learning pack"}
           </button>
         ) : null}
         {buyNote ? (
@@ -178,15 +178,15 @@ export function CreatorPacksPack({ packId }: { packId: string }) {
             Payments are not switched on in this preview yet. No payment is taken.
           </p>
         ) : null}
-        {freePack ? <p className="creator-packs-note">This pack is free. Every line is open.</p> : null}
+        {freePack ? <p className="creator-packs-note">This learning pack is free. Every line is open.</p> : null}
         {pack.unlocked && !pack.isOwner && !freePack ? (
-          <p className="creator-packs-note">You have this pack. Every line is open.</p>
+          <p className="creator-packs-note">You have this learning pack. Every line is open.</p>
         ) : null}
         {!freePack && !pack.unlocked ? (
           <p className="creator-packs-note">
             {pack.lines.length > 1
-              ? "Line 1 is free to try. The other lines stay locked until you buy the pack."
-              : "Buy the pack to train this line."}
+              ? "Line 1 is free to try. The other lines stay locked until you buy."
+              : "Buy the learning pack to train this line."}
           </p>
         ) : null}
       </div>
@@ -204,7 +204,7 @@ export function CreatorPacksPack({ packId }: { packId: string }) {
             >
               <button type="button" className="creator-line-open" onClick={() => {
                   if (locked) {
-                    setBuyNote("Buy the pack to open this line.");
+                    setBuyNote("Buy the learning pack to open this line.");
                     return;
                   }
                   setLineIndex(index);

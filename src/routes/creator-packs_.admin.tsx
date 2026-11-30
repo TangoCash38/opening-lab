@@ -6,11 +6,11 @@ export const Route = createFileRoute("/creator-packs_/admin")({
   component: CreatorPacksAdminRoute,
   head: () => ({
     meta: [
-      { title: "Pack review · Opening Lab" },
+      { title: "Learning pack review · Opening Lab" },
       { name: "robots", content: "noindex, nofollow" },
       {
         name: "description",
-        content: "Sample pack review desk. Approve and send back stay on this device.",
+        content: "Learning pack review for Opening Lab. Restricted to the review account.",
       },
     ],
   }),

@@ -119,7 +119,7 @@ export async function fetchCreatorMine(): Promise<{ ok: true; desk: CreatorDesk 
   try {
     const { status, data } = await api<CreatorDesk & { error?: string }>("/api/creator-packs/mine");
     if (!status || status >= 400) {
-      return fail(status, data, "Creator packs could not be loaded.");
+      return fail(status, data, "Creator learning packs could not be loaded.");
     }
     return { ok: true, desk: data };
   } catch {
@@ -154,7 +154,7 @@ export async function submitCreatorPack(input: unknown): Promise<
       method: "POST",
       body: JSON.stringify(input),
     });
-    if (status >= 400 || !data.pack) return fail(status, data, "Could not submit the pack.");
+    if (status >= 400 || !data.pack) return fail(status, data, "Could not submit the learning pack.");
     return { ok: true, pack: data.pack };
   } catch {
     return { ok: false, status: 0, error: "Could not reach Opening Lab. Check your connection and try again." };
@@ -168,7 +168,7 @@ export async function fetchCreatorCatalogue(): Promise<
     const { status, data } = await api<{ error?: string; packs?: CataloguePack[]; paymentsEnabled?: boolean }>(
       "/api/creator-packs/",
     );
-    if (status >= 400 || !data.packs) return fail(status, data, "Creator packs could not be loaded.");
+    if (status >= 400 || !data.packs) return fail(status, data, "Creator learning packs could not be loaded.");
     return { ok: true, packs: data.packs, paymentsEnabled: data.paymentsEnabled === true };
   } catch {
     return { ok: false, status: 0, error: "Could not reach Opening Lab. Check your connection and try again." };
@@ -199,7 +199,7 @@ export async function fetchPlayablePack(packId: string): Promise<{ ok: true; pac
     const { status, data } = await api<PlayablePack & { error?: string }>(
       `/api/creator-packs/pack/${encodeURIComponent(packId)}`,
     );
-    if (status >= 400 || !data.id) return fail(status, data, "This pack is not available.");
+    if (status >= 400 || !data.id) return fail(status, data, "This learning pack is not available.");
     return { ok: true, pack: data };
   } catch {
     return { ok: false, status: 0, error: "Could not reach Opening Lab. Check your connection and try again." };
