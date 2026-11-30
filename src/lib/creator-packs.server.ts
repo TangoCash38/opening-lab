@@ -138,7 +138,7 @@ async function withSql(work: (sql: Sql) => Promise<Response>): Promise<Response>
   } catch (err) {
     console.error("[creator-packs] database", err);
     return json(
-      { error: "Creator packs need a database connection before they can be saved." },
+      { error: "Creator learning packs need a database connection before they can be saved." },
       503,
     );
   }
@@ -283,7 +283,7 @@ export async function saveCreatorProfileResponse(request: Request): Promise<Resp
   try {
     body = await request.json();
   } catch {
-    return json({ error: "Add the name you want on your packs." }, 400);
+    return json({ error: "Add the name you want on your learning packs." }, 400);
   }
   const parsed = validateCreatorProfile(body);
   if (!parsed.ok) return json({ error: parsed.error }, 400);
@@ -308,7 +308,7 @@ export async function createCreatorPackResponse(request: Request): Promise<Respo
   try {
     body = await request.json();
   } catch {
-    return json({ error: "The pack could not be read." }, 400);
+    return json({ error: "The learning pack could not be read." }, 400);
   }
   const parsed = validateCreatorPack(body);
   if (!parsed.ok) return json({ error: parsed.error }, 400);
@@ -319,7 +319,7 @@ export async function createCreatorPackResponse(request: Request): Promise<Respo
   return withSql(async (sql) => {
     const profile = await loadProfile(sql, user.id);
     if (!profile) {
-      return json({ error: "Add the name you want on your packs before you submit." }, 409);
+      return json({ error: "Add the name you want on your learning packs before you submit." }, 409);
     }
     const recent = await sql.query<{ n: number }>(
       `select count(*)::int as n
@@ -507,7 +507,7 @@ export async function creatorPackDetailResponse(request: Request, packId: string
   return withSql(async (sql) => {
     const pack = await loadPack(sql, packId);
     if (!pack || !canReadPack(pack, user)) {
-      return json({ error: "This pack is not available." }, 404);
+      return json({ error: "This learning pack is not available." }, 404);
     }
     const isOwner = user?.id === pack.creator_user_id;
     const unlocked = isOwner || (user ? await buyerOwns(sql, user.id, pack.id) : false);
@@ -584,7 +584,7 @@ export async function startCreatorConnectResponse(request: Request): Promise<Res
     return json(
       {
         error:
-          "Payouts are not switched on in this preview yet. Opening Lab still needs its Stripe secret key, and Connect turned on. You can submit a pack before that is ready.",
+          "Payouts are not switched on in this preview yet. Opening Lab still needs its Stripe secret key, and Connect turned on. You can submit a learning pack before that is ready.",
       },
       503,
     );
@@ -603,7 +603,7 @@ export async function startCreatorConnectResponse(request: Request): Promise<Res
   return withSql(async (sql) => {
     const profile = await loadProfile(sql, user.id);
     if (!profile) {
-      return json({ error: "Add the name you want on your packs before payout setup." }, 409);
+      return json({ error: "Add the name you want on your learning packs before payout setup." }, 409);
     }
     const stripe = stripeClient();
     let accountId = profile.stripe_account_id;
@@ -672,23 +672,23 @@ export async function createCreatorCheckoutResponse(request: Request): Promise<R
     const body = (await request.json()) as { packId?: unknown };
     if (typeof body.packId === "string") packId = body.packId;
   } catch {
-    return json({ error: "Missing pack" }, 400);
+    return json({ error: "Missing learning pack" }, 400);
   }
   return withSql(async (sql) => {
     const pack = await loadPack(sql, packId);
-    if (!pack || pack.status !== "live") return json({ error: "This pack is not on sale." }, 400);
+    if (!pack || pack.status !== "live") return json({ error: "This learning pack is not on sale." }, 400);
     const pence = pack.final_price_pence == null ? null : asInt(pack.final_price_pence);
-    if (pence == null) return json({ error: "This pack is not on sale." }, 400);
-    if (pence === 0) return json({ error: "This pack is free." }, 400);
+    if (pence == null) return json({ error: "This learning pack is not on sale." }, 400);
+    if (pence === 0) return json({ error: "This learning pack is free." }, 400);
     if (user.id === pack.creator_user_id) {
-      return json({ error: "This is your pack. Players buy it from the catalogue." }, 400);
+      return json({ error: "This is your learning pack. Players buy it from the catalogue." }, 400);
     }
     if (await buyerOwns(sql, user.id, pack.id)) {
-      return json({ error: "You already have this pack." }, 409);
+      return json({ error: "You already have this learning pack." }, 409);
     }
     if (!pack.payouts_ready || !pack.stripe_account_id) {
       return json(
-        { error: "This creator is still setting up payouts. You cannot buy this pack yet." },
+        { error: "This creator is still setting up payouts. You cannot buy this learning pack yet." },
         409,
       );
     }
@@ -706,7 +706,7 @@ export async function createCreatorCheckoutResponse(request: Request): Promise<R
               unit_amount: pence,
               product_data: {
                 name: pack.name,
-                description: `${formatPenceLabel(pence)} unlocks this creator pack on Opening Lab.`,
+                description: `${formatPenceLabel(pence)} unlocks this learning pack on Opening Lab.`,
               },
             },
           },
@@ -969,7 +969,7 @@ function readPackEdits(
 ): { ok: true; before: PackEditSnapshot; after: PackEditSnapshot } | { ok: false; error: string } {
   const name = body.name == null ? pack.name : clip(body.name, 80);
   const blurb = body.blurb == null ? pack.blurb : clip(body.blurb, 400);
-  if (!name || name.length < 2) return { ok: false, error: "Give the pack a title." };
+  if (!name || name.length < 2) return { ok: false, error: "Give the learning pack a title." };
   if (blurb === null) return { ok: false, error: "Keep the description shorter." };
   const incoming = Array.isArray(body.lines) ? body.lines : null;
   const afterLines: { name: string; comments: string[] }[] = [];
@@ -979,7 +979,7 @@ function readPackEdits(
     const raw = incoming?.[index];
     const source = raw && typeof raw === "object" ? (raw as { id?: unknown; name?: unknown; comments?: unknown }) : null;
     if (source?.id != null && source.id !== stored.id) {
-      return { ok: false, error: "The lines do not match this pack." };
+      return { ok: false, error: "The lines do not match this learning pack." };
     }
     const lineName = source?.name == null ? stored.name : clip(source.name, 80);
     if (!lineName) return { ok: false, error: "Give every line a name." };
@@ -1027,14 +1027,14 @@ export async function reviewCreatorPackResponse(request: Request): Promise<Respo
     return json({ error: "The review could not be read." }, 400);
   }
   if (typeof body.packId !== "string" || !PACK_ID.test(body.packId)) {
-    return json({ error: "Missing pack" }, 400);
+    return json({ error: "Missing learning pack" }, 400);
   }
   if (body.action !== "approve" && body.action !== "return") {
     return json({ error: "Choose approve or send back." }, 400);
   }
   return withSql(async (sql) => {
     const pack = await loadPack(sql, body.packId as string);
-    if (!pack) return json({ error: "This pack is not available." }, 404);
+    if (!pack) return json({ error: "This learning pack is not available." }, 404);
     const decision = reviewDecision({
       action: body.action as string,
       finalPrice: typeof body.finalPrice === "string" ? body.finalPrice : "",
@@ -1240,7 +1240,7 @@ export async function recordCreatorPlaySale(input: {
 export async function confirmCreatorPlayResponse(request: Request): Promise<Response> {
   if (!playApp(request)) {
     return json(
-      { error: "Creator packs in the app are bought with Google Play Billing, not on this page." },
+      { error: "Creator learning packs in the app are bought with Google Play Billing, not on this page." },
       400,
     );
   }
@@ -1262,19 +1262,19 @@ export async function confirmCreatorPlayResponse(request: Request): Promise<Resp
     return json({ error: "The purchase could not be read." }, 400);
   }
   if (!PACK_ID.test(packId) || !purchaseToken || purchaseToken.length > 500) {
-    return json({ error: "Missing pack or purchase." }, 400);
+    return json({ error: "Missing learning pack or purchase." }, 400);
   }
   const tierPence = creatorPenceForPlaySku(productId);
   if (tierPence === null) {
-    return json({ error: "That Play product is not a creator pack price." }, 400);
+    return json({ error: "That Play product is not a creator learning pack price." }, 400);
   }
   return withSql(async (sql) => {
     const pack = await loadPack(sql, packId);
-    if (!pack || pack.status !== "live") return json({ error: "This pack is not on sale." }, 400);
+    if (!pack || pack.status !== "live") return json({ error: "This learning pack is not on sale." }, 400);
     const finalPence = pack.final_price_pence == null ? null : asInt(pack.final_price_pence);
     const tier = nearestPlayTier(finalPence ?? -1);
     if (!tier || tier.sku !== productId || tier.pence !== tierPence) {
-      return json({ error: "This pack's app price does not match that Play product." }, 400);
+      return json({ error: "This learning pack's app price does not match that Play product." }, 400);
     }
     const { playPublisherConfigured, verifyPlayOneTimeProduct } = await import("@/lib/play-billing.server");
     if (!playPublisherConfigured()) {

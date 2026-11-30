@@ -76,15 +76,15 @@ function Privacy() {
         </p>
       </LegalSection>
 
-      <LegalSection title="Creator packs">
+      <LegalSection title="Creator learning packs">
         <p>
-          Creator packs are in a test period and linked from the home screen.
-          If you submit a pack, we store what you send, so this section
-          applies now.
+          Creator learning packs are in a test period and linked from the home
+          screen. If you submit a learning pack, we store what you send, so
+          this section applies now.
         </p>
         <ul className="list-disc space-y-1 pl-5">
-          <li>The public name you choose for your packs.</li>
-          <li>The packs you write: positions, moves, and comments.</li>
+          <li>The public name you choose for your learning packs.</li>
+          <li>The learning packs you write: positions, moves, and comments.</li>
           <li>A Stripe connected account id, once you set up payouts.</li>
           <li>Sales totals, and the unlock for a buyer who paid.</li>
         </ul>

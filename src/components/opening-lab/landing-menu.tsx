@@ -113,7 +113,7 @@ export function LandingMenu({ onCreateOwn, onReport, onSupport, onFeedback }: Pr
                         window.location.assign("/creator-packs");
                       }}
                     >
-                      Creator packs
+                      Creator learning packs
                     </Link>
                   ) : null}
                 </>

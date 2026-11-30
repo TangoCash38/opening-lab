@@ -7,7 +7,7 @@ export function CreatorPacksAgreement() {
       <p className="creator-packs-kicker">Creator agreement</p>
       <h1 className="creator-packs-title">Creator agreement</h1>
       <p className="creator-packs-note" data-creator-solicitor>
-        This agreement should be checked by a solicitor before creator packs open to the public. It is the working
+        This agreement should be checked by a solicitor before creator learning packs open to the public. It is the working
         text for this private preview. Text dated {CREATOR_AGREEMENT_VERSION}.
       </p>
       <ul className="creator-packs-points">
@@ -21,14 +21,14 @@ export function CreatorPacksAgreement() {
         <li>
           <h2>Review and price</h2>
           <p>
-            You set the price. Free keeps the pack open, or you choose an amount. Opening Lab reviews every pack and may adjust the price or the writing before anyone else can buy it. You can see your own pack as soon as you submit it.
+            You set the price. Free keeps the learning pack open, or you choose an amount. Opening Lab reviews every learning pack and may adjust the price or the writing before anyone else can buy it. You can see your own as soon as you submit it.
           </p>
         </li>
         <li>
           <h2>Where sales happen</h2>
           <p>
             Players buy only on Opening Lab, on the website or later in the app. Do not put a website address, an
-            outside checkout, or an affiliate or referral link in a pack, a name, or a comment.
+            outside checkout, or an affiliate or referral link in a learning pack, a name, or a comment.
           </p>
         </li>
         <li>
@@ -55,14 +55,14 @@ export function CreatorPacksAgreement() {
         <li>
           <h2>Removal</h2>
           <p>
-            Opening Lab may send a pack back, or remove it, if it breaks this agreement or is not fit to publish.
+            Opening Lab may send a learning pack back, or remove it, if it breaks this agreement or is not fit to publish.
           </p>
         </li>
         <li>
           <h2>Refunds</h2>
           <p>
             If a buyer is refunded, your share of that refund is reversed. A full refund removes the buyer&apos;s
-            access to the pack.
+            access to the learning pack.
           </p>
         </li>
         <li>
@@ -71,7 +71,7 @@ export function CreatorPacksAgreement() {
         </li>
       </ul>
       <p className="creator-packs-note">
-        <Link to="/creator-packs/editor">Back to the pack editor</Link>
+        <Link to="/creator-packs/editor">Back to the learning pack editor</Link>
       </p>
     </article>
   );

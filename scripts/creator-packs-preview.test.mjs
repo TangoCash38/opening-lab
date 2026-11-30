@@ -38,7 +38,7 @@ test("creator packs are public unless explicitly switched off", () => {
   assert.match(frame, /creatorPacksRoutesOpen/);
   assert.doesNotMatch(frame, /creatorPacksPreviewEnabled/);
   assert.match(frame, /data-creator-packs-test/);
-  assert.match(frame, /Creator packs are in a test period/);
+  assert.match(frame, /Creator learning packs are in a test period/);
   assert.match(frame, /Things may change while we fine-tune them/);
   assert.match(frame, /CREATOR_PACKS_HELP_EMAIL/);
   assert.doesNotMatch(frame, /Private preview/);
@@ -94,7 +94,7 @@ test("home entry is public on the website and does not alter the live pack grid"
   assert.match(landing, /to="\/creator-packs"/);
   assert.match(landing, /Test period/);
   assert.doesNotMatch(landing, /Sample preview/);
-  assert.match(landing, /Creator packs/);
+  assert.match(landing, /Creator learning packs/);
   assert.match(landing, /data-open-pack=\{pack\.id\}/);
   assert.doesNotMatch(landing, /stripe|checkout|play-billing|PlayBilling/i);
   const memory = landing.indexOf("data-landing-square-memory");
@@ -115,7 +115,7 @@ test("sample catalogue is fictional, ten lines, and not wired to payments", () =
   assert.match(demo, /mode: "drill"/);
   assert.match(browse, /\{pack\.badge\}/);
   assert.match(pack, /index > 0/);
-  assert.match(pack, /Buy this pack/);
+  assert.match(pack, /Buy this learning pack/);
   assert.match(pack, /data-creator-buy/);
   assert.match(pack, /No payment is taken/);
   assert.match(pack, /CreatorPackStudy/);
@@ -127,7 +127,7 @@ test("sample catalogue is fictional, ten lines, and not wired to payments", () =
   assert.match(become, /Opening Lab reviews/);
   assert.match(become, /Players buy on Opening Lab/);
   assert.match(become, /CreatorPromoteNote/);
-  assert.match(src("src/components/opening-lab/creator-packs-promote.tsx"), /Promote your packs/);
+  assert.match(src("src/components/opening-lab/creator-packs-promote.tsx"), /Promote your learning packs/);
   assert.match(become, /website or in the app/);
   assert.doesNotMatch(become, /Where players know/);
   assert.doesNotMatch(become, /data-creator-field="known"/);
@@ -147,7 +147,7 @@ test("sample catalogue is fictional, ten lines, and not wired to payments", () =
   assert.match(editor, /data-creator-comment/);
   assert.match(editor, /data-creator-next/);
   assert.match(editor, /e2e4/);
-  assert.match(editor, /Opening Lab saves the pack/);
+  assert.match(editor, /Opening Lab saves the learning pack/);
   assert.match(study, /data-creator-study-mode="walk"/);
   assert.match(study, /data-creator-study-mode="drill"/);
   assert.match(study, /data-creator-walk-comment/);
@@ -176,7 +176,7 @@ test("sample catalogue is fictional, ten lines, and not wired to payments", () =
   assert.match(editor, /data-creator-add-line/);
   assert.match(editor, /How much to charge\?/);
   assert.match(editor, /data-creator-price/);
-  assert.match(editor, /Your pack is live for you to see/);
+  assert.match(editor, /Your learning pack is live for you to see/);
   assert.match(editor, /Visible only to you/);
   assert.match(editor, /status="review"/);
   assert.match(status, /In review/);

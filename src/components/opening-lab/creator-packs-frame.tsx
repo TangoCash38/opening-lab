@@ -57,7 +57,7 @@ function CreatorPacksClosed() {
         </Link>
         <h1 className="creator-packs-title">Not on the live site</h1>
         <p className="creator-packs-lede">
-          This preview stays off Opening Lab. The live packs are unchanged.
+          This preview stays off Opening Lab. The live learning packs are unchanged.
         </p>
       </div>
     </main>
@@ -75,17 +75,17 @@ function CreatorPacksFrame({ current, children }: RouteProps) {
         <aside className="creator-packs-test" data-creator-packs-test role="note">
           <p className="creator-packs-kicker">Test period</p>
           <p>
-            Creator packs are in a test period. Things may change while we fine-tune them. Questions?{" "}
+            Creator learning packs are in a test period. Things may change while we fine-tune them. Questions?{" "}
             <a href={`mailto:${CREATOR_PACKS_HELP_EMAIL}`}>{CREATOR_PACKS_HELP_EMAIL}</a>
           </p>
         </aside>
-        <nav className="creator-packs-nav" aria-label="Creator packs">
+        <nav className="creator-packs-nav" aria-label="Creator learning packs">
           <Link
             to="/creator-packs"
             className={current === "browse" ? "is-on" : undefined}
             data-creator-nav="browse"
           >
-            Packs
+            Learning packs
           </Link>
           <Link
             to="/creator-packs/become"
@@ -99,14 +99,14 @@ function CreatorPacksFrame({ current, children }: RouteProps) {
             className={current === "editor" ? "is-on" : undefined}
             data-creator-nav="editor"
           >
-            Pack editor
+            Learning pack editor
           </Link>
           <Link
             to="/creator-packs/dashboard"
             className={current === "dashboard" ? "is-on" : undefined}
             data-creator-nav="dashboard"
           >
-            Your packs
+            Your learning packs
           </Link>
           <Link
             to="/creator-packs/ratings"

@@ -211,16 +211,16 @@ export function LandingHome({
               </Link>
             </section>
             {showCreatorPacks ? (
-              <section className="landing-creator-packs" aria-label={t("Creator packs")}>
+              <section className="landing-creator-packs" aria-label={t("Creator learning packs")}>
                 <Link
                   to="/creator-packs"
                   className="landing-puzzle-card"
                   data-creator-packs-entry
                 >
                   <span className="landing-puzzle-kicker">{t("Test period")}</span>
-                  <span className="landing-puzzle-title">{t("Creator packs")}</span>
+                  <span className="landing-puzzle-title">{t("Creator learning packs")}</span>
                   <span className="landing-puzzle-note">
-                    {t("A pack, a puzzle, or a game, under your own name.")}
+                    {t("A learning pack, a puzzle, or a game, under your own name.")}
                   </span>
                 </Link>
               </section>

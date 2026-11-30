@@ -35,20 +35,20 @@ export function CreatorPacksBrowse() {
 
   return (
     <div data-creator-packs-browse>
-      <h1 className="creator-packs-title">Creator packs</h1>
+      <h1 className="creator-packs-title">Creator learning packs</h1>
       <p className="creator-packs-lede">
-        Coaches and players publish a pack under their name and set its price. Opening Lab reviews every pack before
-        it goes on sale. The first line is free to try.
+        Coaches and players publish a learning pack under their name and set its price. Opening Lab reviews every one
+        before it goes on sale. The first line is free to try.
       </p>
       {error ? (
         <p className="creator-packs-error" role="alert">
           {error}
         </p>
       ) : null}
-      {!ready && !error ? <p className="creator-packs-note">Loading packs…</p> : null}
+      {!ready && !error ? <p className="creator-packs-note">Loading learning packs…</p> : null}
       {ready && !error && packs.length === 0 ? (
         <p className="creator-packs-note" data-creator-packs-empty>
-          No creator packs are live yet. When one is approved, it will show here.
+          No creator learning packs are live yet. When one is approved, it will show here.
         </p>
       ) : null}
       <div className="creator-packs-grid">
@@ -80,7 +80,7 @@ export function CreatorPacksBrowse() {
       </div>
       <Link to="/creator-packs/become" className="creator-packs-pitch" data-creator-packs-pitch>
         <span className="creator-packs-kicker">For coaches</span>
-        <span className="creator-pack-name">Build a pack under your name</span>
+        <span className="creator-pack-name">Build a learning pack under your name</span>
         <span className="creator-pack-bio">You keep 70% of every sale. Players buy on Opening Lab.</span>
       </Link>
     </div>

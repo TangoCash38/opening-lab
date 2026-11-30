@@ -31,7 +31,7 @@ export function CreatorPacksDashboard() {
   if (error) {
     return (
       <div data-creator-packs-dashboard>
-        <h1 className="creator-packs-title">Your packs</h1>
+        <h1 className="creator-packs-title">Your learning packs</h1>
         <p className="creator-packs-error" role="alert">
           {error}
         </p>
@@ -42,8 +42,8 @@ export function CreatorPacksDashboard() {
   if (!desk) {
     return (
       <div data-creator-packs-dashboard>
-        <h1 className="creator-packs-title">Your packs</h1>
-        <p className="creator-packs-note">Loading your packs…</p>
+        <h1 className="creator-packs-title">Your learning packs</h1>
+        <p className="creator-packs-note">Loading your learning packs…</p>
       </div>
     );
   }
@@ -51,8 +51,8 @@ export function CreatorPacksDashboard() {
   if (!desk.signedIn) {
     return (
       <div data-creator-packs-dashboard>
-        <h1 className="creator-packs-title">Your packs</h1>
-        <p className="creator-packs-lede">Sign in with your Opening Lab account to see the packs you have submitted.</p>
+        <h1 className="creator-packs-title">Your learning packs</h1>
+        <p className="creator-packs-lede">Sign in with your Opening Lab account to see the learning packs you have submitted.</p>
         <a href="/login?next=/creator-packs/dashboard" className="creator-packs-primary creator-packs-primary-link">
           Sign in
         </a>
@@ -64,14 +64,14 @@ export function CreatorPacksDashboard() {
 
   return (
     <div data-creator-packs-dashboard>
-      <h1 className="creator-packs-title">Your packs</h1>
+      <h1 className="creator-packs-title">Your learning packs</h1>
       <p className="creator-packs-lede">
-        A pack in review is visible only to you. When Opening Lab sets it live, other players can see it too. You keep 70% of every sale.
+        A learning pack in review is visible only to you. When Opening Lab sets it live, other players can see it too. You keep 70% of every sale.
       </p>
       {desk.profile ? <CreatorPromoteNote creatorId={desk.profile.userId} /> : <CreatorPromoteNote />}
       {!desk.profile ? (
         <p className="creator-packs-note">
-          <Link to="/creator-packs/become">Add the name you want on your packs</Link> before you submit one.
+          <Link to="/creator-packs/become">Add the name you want on your learning packs</Link> before you submit one.
         </p>
       ) : null}
       <CreatorGetPaid
@@ -85,7 +85,7 @@ export function CreatorPacksDashboard() {
         </p>
       ) : (
         <p className="creator-packs-note" data-creator-sales>
-          No website sales yet. When a player buys a live pack, your 70% is sent through Stripe.
+          No website sales yet. When a player buys a live learning pack, your 70% is sent through Stripe.
         </p>
       )}
       <p className="creator-packs-note" data-creator-play-sales>
@@ -104,7 +104,7 @@ export function CreatorPacksDashboard() {
             </div>
             <span className="creator-pack-bio">
               {pack.lineCount} {pack.lineCount === 1 ? "line" : "lines"}
-              {pack.status === "returned" ? ". Have another look, then submit a fresh pack." : ""}
+              {pack.status === "returned" ? ". Have another look, then submit a fresh learning pack." : ""}
             </span>
             <span className="creator-pack-meta">
               <span className="creator-pack-price">
@@ -127,10 +127,10 @@ export function CreatorPacksDashboard() {
         ))}
       </div>
       {desk.packs.length === 0 ? (
-        <p className="creator-packs-note">You have not submitted a pack yet.</p>
+        <p className="creator-packs-note">You have not submitted a learning pack yet.</p>
       ) : null}
       <Link to="/creator-packs/editor" className="creator-packs-primary creator-packs-primary-link">
-        Open the pack editor
+        Open the learning pack editor
       </Link>
     </div>
   );
