@@ -7,7 +7,7 @@ export const Route = createFileRoute("/terms")({
 
 function Terms() {
   return (
-    <LegalPage title="Terms of Use" updated="26 September 2026">
+    <LegalPage title="Terms of Use" updated="30 November 2026">
       <p>
         These terms cover your use of Opening Lab, a strict chess opening
         trainer.
@@ -47,6 +47,10 @@ function Terms() {
           is a one-time purchase via Google Play Billing. When a pack is on
           sale on the website, it is a one-time purchase via Stripe. There is
           no Lab+ subscription.
+        </p>
+        <p>
+          Creator learning packs are separate from the packs above. They are
+          described under Creator learning packs.
         </p>
       </LegalSection>
 
@@ -151,6 +155,46 @@ function Terms() {
           the digital content. Once you start training a paid line, that
           14-day right ends for that purchase. For purchases made through
           Google Play, Google’s refund process applies.
+        </p>
+        <p>
+          For a paid creator learning pack bought on the website, you confirm
+          before payment that you want access straight away. Once that
+          learning pack is unlocked, your 14-day right to cancel that purchase
+          ends. The details are under Creator learning packs.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Creator learning packs" id="creator-learning-packs">
+        <p>
+          Creator learning packs are written by independent creators and
+          reviewed by Opening Lab before they go on sale. Opening Lab is the seller.
+          You buy the learning pack from Opening Lab, and Opening Lab
+          is responsible to you for that purchase under UK consumer law. The
+          name shown for the creator is a display name.
+        </p>
+        <p>
+          The price is the amount shown on the learning pack page, including
+          VAT where it applies. On the website, a paid creator learning pack
+          is a one-time purchase through Stripe. It is separate from Opening
+          Lab&apos;s own drill packs, and Buy all packs does not include
+          creator learning packs. Purchases in the Opening Lab app on Google
+          Play, when creator learning packs are sold there, use Google Play
+          Billing and follow Google&apos;s refund process.
+        </p>
+        <p>
+          Before you pay on the website, you confirm that you want access
+          straight away and that you lose your 14-day right to cancel once
+          the learning pack is unlocked. You can ask for a refund where the
+          law requires it, where a published line is wrong, or where a refund
+          is otherwise fair. A full refund ends your access to that learning
+          pack. A partial refund leaves your access in place. The Wrong book
+          moves section applies to creator learning packs as well as to
+          Opening Lab&apos;s own packs.
+        </p>
+        <p>
+          If the creator withdraws a learning pack, or Opening Lab removes it
+          from sale, buyers who already bought it keep access. It is no longer
+          offered to new buyers.
         </p>
       </LegalSection>
 

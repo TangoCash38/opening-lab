@@ -219,11 +219,14 @@ export async function startCreatorConnect(country: string): Promise<{ ok: true; 
   }
 }
 
-export async function openCreatorPackCheckout(packId: string): Promise<{ ok: true; url: string } | Fail> {
+export async function openCreatorPackCheckout(
+  packId: string,
+  coolingOffAccepted: boolean,
+): Promise<{ ok: true; url: string } | Fail> {
   try {
     const { status, data } = await api<{ error?: string; url?: string }>("/api/creator-packs/checkout", {
       method: "POST",
-      body: JSON.stringify({ packId }),
+      body: JSON.stringify({ packId, coolingOffAccepted }),
     });
     if (status >= 400 || !data.url) return fail(status, data, "Checkout could not start. No payment was taken.");
     return { ok: true, url: data.url };
@@ -232,13 +235,15 @@ export async function openCreatorPackCheckout(packId: string): Promise<{ ok: tru
   }
 }
 
-export async function confirmCreatorCheckout(sessionId: string): Promise<{ ok: true } | Fail> {
+export async function confirmCreatorCheckout(
+  sessionId: string,
+): Promise<{ ok: true; coolingOffWording: string | null } | Fail> {
   try {
-    const { status, data } = await api<{ error?: string; ok?: boolean }>(
+    const { status, data } = await api<{ error?: string; ok?: boolean; coolingOffWording?: string | null }>(
       `/api/creator-packs/checkout/session?session_id=${encodeURIComponent(sessionId)}`,
     );
     if (status >= 400 || data.ok !== true) return fail(status, data, "The payment could not be confirmed yet.");
-    return { ok: true };
+    return { ok: true, coolingOffWording: data.coolingOffWording ?? null };
   } catch {
     return { ok: false, status: 0, error: "Could not reach Opening Lab. Check your connection and try again." };
   }
