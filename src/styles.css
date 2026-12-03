@@ -8812,3 +8812,80 @@ html[data-color-scheme="dark"] .creator-status--review {
 html[data-color-scheme="dark"] .creator-status--live {
   color: #d9f5e6;
 }
+
+.opening-doc {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  color: var(--color-fg);
+}
+
+.opening-doc h1,
+.opening-doc h2 {
+  font-family: var(--font-display), Georgia, serif;
+  line-height: 1.2;
+  margin: 0.75rem 0 0.4rem;
+}
+
+.opening-doc h1 {
+  font-size: 1.8rem;
+}
+
+.opening-doc h2 {
+  font-size: 1.15rem;
+  margin-top: 1.4rem;
+}
+
+.opening-doc p,
+.opening-doc li {
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.opening-doc a {
+  color: var(--color-accent);
+  font-weight: 650;
+}
+
+.opening-doc-crumb {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.opening-doc-lead,
+.opening-doc-facts {
+  margin-top: 0.35rem;
+}
+
+.opening-doc ol,
+.opening-doc ul {
+  padding-left: 1.2rem;
+}
+
+.opening-doc li {
+  margin: 0.55rem 0;
+}
+
+.opening-doc li div {
+  font-variant-numeric: tabular-nums;
+}
+
+.opening-doc-cta-row {
+  margin-top: 1.4rem;
+}
+
+.opening-doc-cta {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #f5faf7;
+  text-decoration: none;
+}
+
+.landing-footer a {
+  color: inherit;
+  font-weight: 700;
+}

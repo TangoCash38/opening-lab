@@ -5,10 +5,12 @@ export const Route = createFileRoute("/square-memory-london")({
   component: SquareMemoryLondonRedirect,
   head: () => ({
     meta: [
-      { title: "Square Memory · Opening Lab" },
+      { title: "Square Memory | Opening Lab" },
+      { name: "robots", content: "noindex, nofollow" },
       {
         name: "description",
-        content: "Watch the squares. Tap them back in order.",
+        content:
+          "Square Memory is a free Opening Lab exercise. Watch a sequence of squares, then tap them back in order.",
       },
     ],
   }),

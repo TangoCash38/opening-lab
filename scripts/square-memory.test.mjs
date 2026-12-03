@@ -468,7 +468,7 @@ test("both openings live on Square Memory, and the old London URL redirects", ()
   assert.match(page, /createFileRoute\("\/square-memory-london"\)/);
   assert.match(page, /window\.location\.replace\("\/square-memory"\)/);
   assert.doesNotMatch(page, /isPlayApp\(\)|readSquareMemoryPlayPreview/);
-  assert.match(page, /Square Memory · Opening Lab/);
+  assert.match(page, /Square Memory \| Opening Lab/);
   assert.doesNotMatch(page, /London Memory/);
   const memory = landing.indexOf("data-landing-square-memory");
   const recall = landing.indexOf("data-landing-recall");

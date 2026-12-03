@@ -8,10 +8,11 @@ export const Route = createFileRoute("/grandmaster-vision")({
   component: GrandmasterVisionRoute,
   head: () => ({
     meta: [
-      { title: "Grandmaster Vision · Opening Lab" },
+      { title: "Position Recall | Opening Lab" },
       {
         name: "description",
-        content: "Study a chess position at your own pace, then rebuild it from the tray.",
+        content:
+          "Position Recall is a free Opening Lab exercise. Study a chess position, then rebuild it from the piece tray.",
       },
     ],
   }),

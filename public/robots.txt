@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+Disallow: /api/
+Disallow: /login
+Disallow: /reset-password
+Disallow: /delete-account
+Disallow: /creator-packs/admin
+Disallow: /creator-packs/editor
+Disallow: /creator-packs/dashboard
+Disallow: /creator-packs/become
+Disallow: /creator-packs/agreement
+
+Sitemap: https://www.openinglab.co.uk/sitemap.xml
