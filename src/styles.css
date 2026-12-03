@@ -8701,7 +8701,9 @@ html[data-color-scheme="dark"] .creator-line-mode {
 
 .creator-packs-note a,
 .creator-packs-lede a,
-.creator-packs-check a {
+.creator-packs-check a,
+.creator-packs-points a,
+.creator-accept a {
   color: #2f5d50;
   font-weight: 750;
 }

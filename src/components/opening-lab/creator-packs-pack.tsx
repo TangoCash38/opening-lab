@@ -9,6 +9,10 @@ import {
   openCreatorPackCheckout,
   type PlayablePack,
 } from "@/lib/creator-packs-client";
+import {
+  CREATOR_PACK_COOLING_OFF_WORDING,
+  creatorPackPurchaseConfirmation,
+} from "@/lib/creator-packs-cooling-off";
 import { useT } from "@/lib/i18n";
 import { CreatorAvatar } from "./creator-packs-frame";
 import { CreatorPackStatus } from "./creator-packs-status";
@@ -28,6 +32,7 @@ export function CreatorPacksPack({ packId }: { packId: string }) {
   const [error, setError] = useState<string | null>(null);
   const [buyNote, setBuyNote] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [coolingOffAccepted, setCoolingOffAccepted] = useState(false);
   const [lineIndex, setLineIndex] = useState(0);
 
   const load = () => {
@@ -45,6 +50,7 @@ export function CreatorPacksPack({ packId }: { packId: string }) {
   };
 
   useEffect(() => {
+    setCoolingOffAccepted(false);
     let cancelled = false;
     void fetchPlayablePack(packId).then((result) => {
       if (cancelled) return;
@@ -60,7 +66,9 @@ export function CreatorPacksPack({ packId }: { packId: string }) {
     if (params.get("paid") === "1" && sessionId) {
       void confirmCreatorCheckout(sessionId).then((result) => {
         if (cancelled) return;
-        setBuyNote(result.ok ? "Payment received. This learning pack is unlocked." : result.error);
+        setBuyNote(
+          result.ok ? creatorPackPurchaseConfirmation(result.coolingOffWording) : result.error,
+        );
         window.history.replaceState(null, "", window.location.pathname);
         if (result.ok) load();
       });
@@ -93,8 +101,11 @@ export function CreatorPacksPack({ packId }: { packId: string }) {
   const canBuy = pack.status === "live" && pack.pricePence > 0 && !pack.isOwner && !pack.unlocked;
 
   const buy = () => {
+    if (!coolingOffAccepted) {
+      setBuyNote("Tick the box before you pay. It confirms you want access straight away.");
+      return;
+    }
     if (!pack.paymentsEnabled) {
-      setBuyNote("Payments are not switched on in this preview yet. No payment is taken.");
       return;
     }
     if (!pack.payoutsReady) {
@@ -103,7 +114,7 @@ export function CreatorPacksPack({ packId }: { packId: string }) {
     }
     setBusy(true);
     setBuyNote(null);
-    void openCreatorPackCheckout(pack.id).then((result) => {
+    void openCreatorPackCheckout(pack.id, true).then((result) => {
       setBusy(false);
       if (!result.ok) {
         setBuyNote(result.error);
@@ -158,15 +169,32 @@ export function CreatorPacksPack({ packId }: { packId: string }) {
           </span>
         </div>
         {canBuy ? (
-          <button
-            type="button"
-            className="creator-packs-primary"
-            data-creator-buy
-            disabled={busy}
-            onClick={buy}
-          >
-            {busy ? "Opening checkout…" : "Buy this learning pack"}
-          </button>
+          <>
+            <label className="creator-accept" data-creator-cooling-off>
+              <input
+                type="checkbox"
+                checked={coolingOffAccepted}
+                onChange={(event) => {
+                  setCoolingOffAccepted(event.target.checked);
+                  setBuyNote(null);
+                }}
+                data-creator-cooling-off-accept
+              />
+              <span>
+                {CREATOR_PACK_COOLING_OFF_WORDING}{" "}
+                <a href="/terms#creator-learning-packs">Terms of Use</a>
+              </span>
+            </label>
+            <button
+              type="button"
+              className="creator-packs-primary"
+              data-creator-buy
+              disabled={busy || !coolingOffAccepted}
+              onClick={buy}
+            >
+              {busy ? "Opening checkout…" : "Buy this learning pack"}
+            </button>
+          </>
         ) : null}
         {buyNote ? (
           <p className="creator-packs-note" role="status" data-creator-preview-note>

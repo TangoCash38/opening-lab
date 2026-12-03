@@ -6,6 +6,7 @@ import { useT } from "@/lib/i18n";
 import { formatPackPrice, labelToPence, SUGGESTED_PACK_PRICES } from "@/lib/creator-packs-review";
 import { nearestPlayTier } from "@/lib/creator-packs-play";
 import { submitCreatorPack, fetchCreatorMine } from "@/lib/creator-packs-client";
+import { CREATOR_AGREEMENT_VERSION } from "@/lib/creator-packs-agreement";
 import { validateCreatorPack } from "@/lib/creator-packs-content";
 import { firstPurchaseLink, NO_PURCHASE_LINK, purchaseLinkMessage } from "@/lib/creator-packs-text";
 import { soundMove, soundSelect } from "@/lib/sounds";
@@ -1086,7 +1087,8 @@ export function CreatorPacksEditor() {
               data-creator-accept
             />
             <span>
-              I have read the <Link to="/creator-packs/agreement">creator agreement</Link> and I accept it.
+              I have read the <Link to="/creator-packs/agreement">creator agreement</Link> (version{" "}
+              {CREATOR_AGREEMENT_VERSION}) and I accept it.
             </span>
           </label>
           <button

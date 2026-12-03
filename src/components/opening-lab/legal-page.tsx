@@ -38,12 +38,14 @@ export function LegalPage({
 export function LegalSection({
   title,
   children,
+  id,
 }: {
   title: string;
   children: ReactNode;
+  id?: string;
 }) {
   return (
-    <section>
+    <section id={id}>
       <h2 className="font-display text-lg font-bold text-fg">{title}</h2>
       <div className="mt-1.5 space-y-3">{children}</div>
     </section>

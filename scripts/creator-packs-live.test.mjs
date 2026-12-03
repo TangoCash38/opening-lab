@@ -25,8 +25,10 @@ test("website sales use a destination charge and the review desk is an allow-lis
   const server = src("src/lib/creator-packs.server.ts");
   const webhook = src("src/lib/stripe.server.ts");
   const client = src("src/lib/creator-packs-client.ts");
-  assert.match(server, /transfer_data: \{ destination: pack\.stripe_account_id \}/);
-  assert.match(server, /application_fee_amount: split\.platformPence/);
+  assert.match(server, /transfer_data: \{ destination: input\.destination \}/);
+  assert.match(server, /destination: pack\.stripe_account_id/);
+  assert.match(server, /application_fee_amount: input\.platformPence/);
+  assert.match(server, /platformPence: split\.platformPence/);
   assert.match(server, /type: "express"/);
   assert.doesNotMatch(server, /on_behalf_of\s*:/);
   assert.match(server, /CREATOR_PACKS_ADMIN_EMAILS/);

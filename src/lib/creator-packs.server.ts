@@ -21,6 +21,11 @@ import { getSql, type Sql } from "@/lib/db";
 import { signedInUser, type SignedInUser } from "@/lib/purchases.server";
 import { CREATOR_AGREEMENT_VERSION } from "@/lib/creator-packs-agreement";
 import {
+  CREATOR_PACK_COOLING_OFF_VERSION,
+  CREATOR_PACK_COOLING_OFF_WORDING,
+  coolingOffRecord,
+} from "@/lib/creator-packs-cooling-off";
+import {
   connectCountry,
   validateCreatorPack,
   validateCreatorProfile,
@@ -32,6 +37,12 @@ import { splitSalePence } from "@/lib/creator-packs-payout";
 import { reversalForRefund } from "@/lib/creator-packs-refund";
 import { reviewDecision } from "@/lib/creator-packs-review-decision";
 import { formatPenceLabel, type PackReviewStatus } from "@/lib/creator-packs-review";
+import {
+  SITE_URL,
+  creatorPackPurchaseMail,
+  deliverCreatorPackPurchaseEmail,
+  transactionalEmailReady,
+} from "@/lib/email.server";
 import { firstPurchaseLink } from "@/lib/creator-packs-text";
 
 const PACK_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -362,6 +373,12 @@ export async function createCreatorPackResponse(request: Request): Promise<Respo
           [randomUUID(), id, i, line.name, line.mode, line.fen, line.plies, line.comments],
         );
       }
+      // The profile row is the latest acceptance. Earlier acceptances stay in the log.
+      await sql.query(
+        `insert into creator_agreement_acceptances (id, user_id, pack_id, version)
+         values ($1, $2, $3, $4)`,
+        [randomUUID(), user.id, id, CREATOR_AGREEMENT_VERSION],
+      );
     } catch (err) {
       await sql.query(`delete from creator_packs where id = $1`, [id]);
       throw err;
@@ -668,9 +685,11 @@ export async function createCreatorCheckoutResponse(request: Request): Promise<R
     );
   }
   let packId = "";
+  let coolingOffAccepted = false;
   try {
-    const body = (await request.json()) as { packId?: unknown };
+    const body = (await request.json()) as { packId?: unknown; coolingOffAccepted?: unknown };
     if (typeof body.packId === "string") packId = body.packId;
+    coolingOffAccepted = body.coolingOffAccepted === true;
   } catch {
     return json({ error: "Missing learning pack" }, 400);
   }
@@ -692,40 +711,27 @@ export async function createCreatorCheckoutResponse(request: Request): Promise<R
         409,
       );
     }
+    if (!coolingOffAccepted) {
+      return json(
+        {
+          error:
+            "Tick the box to confirm you want access straight away and that your 14-day right to cancel ends once the learning pack is unlocked.",
+        },
+        400,
+      );
+    }
     const split = splitSalePence(pence);
     const origin = requestOrigin(request);
     try {
-      const session = await stripeClient().checkout.sessions.create({
-        mode: "payment",
-        customer_email: user.email ?? undefined,
-        line_items: [
-          {
-            quantity: 1,
-            price_data: {
-              currency: "gbp",
-              unit_amount: pence,
-              product_data: {
-                name: pack.name,
-                description: `${formatPenceLabel(pence)} unlocks this learning pack on Opening Lab.`,
-              },
-            },
-          },
-        ],
-        payment_intent_data: {
-          ...(split.platformPence > 0 ? { application_fee_amount: split.platformPence } : {}),
-          transfer_data: { destination: pack.stripe_account_id },
-          metadata: { kind: "creator_pack", packId: pack.id, userId: user.id },
-        },
-        success_url: `${origin}/creator-packs/pack/${pack.id}?paid=1&session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${origin}/creator-packs/pack/${pack.id}`,
-        client_reference_id: user.id,
-        metadata: {
-          kind: "creator_pack",
-          packId: pack.id,
-          userId: user.id,
-          amountPence: String(pence),
-          creatorAccountId: pack.stripe_account_id,
-        },
+      const session = await createPaidCreatorCheckoutSession({
+        packId: pack.id,
+        packName: pack.name,
+        userId: user.id,
+        email: user.email,
+        pence,
+        platformPence: split.platformPence,
+        destination: pack.stripe_account_id,
+        origin,
       });
       if (!session.url) return json({ error: "Could not start checkout" }, 500);
       return json({ url: session.url });
@@ -733,6 +739,118 @@ export async function createCreatorCheckoutResponse(request: Request): Promise<R
       console.error("[creator-packs] checkout", err);
       return json({ error: "Stripe could not start checkout. No payment was taken." }, 502);
     }
+  });
+}
+
+function stripeTermsUrlMissing(err: unknown): boolean {
+  const message = err instanceof Error ? err.message : "";
+  return /terms of service/i.test(message);
+}
+
+/**
+ * Optional. When set to an https URL, Checkout asks the buyer to accept terms
+ * as well as the cooling-off sentence. The same URL must also be saved in the
+ * Stripe Dashboard under public details, or Stripe rejects the checkbox and we
+ * fall back to the tick already stored on Opening Lab.
+ * Unset: do not ask Stripe for that checkbox.
+ */
+function stripeTermsOfServiceUrl(): string | null {
+  const value = env("STRIPE_TERMS_OF_SERVICE_URL");
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:") {
+      console.error("[creator-packs] STRIPE_TERMS_OF_SERVICE_URL must start with https");
+      return null;
+    }
+    return url.toString();
+  } catch {
+    console.error("[creator-packs] STRIPE_TERMS_OF_SERVICE_URL is not a valid URL");
+    return null;
+  }
+}
+
+/**
+ * Paid website checkout only. The buyer has already ticked the cooling-off box.
+ * Stripe also asks for terms when STRIPE_TERMS_OF_SERVICE_URL is set.
+ * Drill packs, lessons, and Play Billing do not use this session.
+ */
+async function createPaidCreatorCheckoutSession(input: {
+  packId: string;
+  packName: string;
+  userId: string;
+  email: string | null;
+  pence: number;
+  platformPence: number;
+  destination: string;
+  origin: string;
+}): Promise<Stripe.Checkout.Session> {
+  const acceptedAt = new Date().toISOString();
+  const metadata = {
+    kind: "creator_pack",
+    packId: input.packId,
+    userId: input.userId,
+    amountPence: String(input.pence),
+    creatorAccountId: input.destination,
+    coolingOffVersion: CREATOR_PACK_COOLING_OFF_VERSION,
+    coolingOffWording: CREATOR_PACK_COOLING_OFF_WORDING,
+    coolingOffAcceptedAt: acceptedAt,
+  };
+  const params: Stripe.Checkout.SessionCreateParams = {
+    mode: "payment",
+    customer_email: input.email ?? undefined,
+    line_items: [
+      {
+        quantity: 1,
+        price_data: {
+          currency: "gbp",
+          unit_amount: input.pence,
+          product_data: {
+            name: input.packName,
+            description: `${formatPenceLabel(input.pence)} unlocks this learning pack on Opening Lab.`,
+          },
+        },
+      },
+    ],
+    payment_intent_data: {
+      ...(input.platformPence > 0 ? { application_fee_amount: input.platformPence } : {}),
+      transfer_data: { destination: input.destination },
+      metadata: {
+        kind: "creator_pack",
+        packId: input.packId,
+        userId: input.userId,
+        coolingOffVersion: CREATOR_PACK_COOLING_OFF_VERSION,
+        coolingOffAcceptedAt: acceptedAt,
+      },
+    },
+    success_url: `${input.origin}/creator-packs/pack/${input.packId}?paid=1&session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${input.origin}/creator-packs/pack/${input.packId}`,
+    client_reference_id: input.userId,
+    metadata,
+  };
+  const stripe = stripeClient();
+  const termsUrl = stripeTermsOfServiceUrl();
+  if (termsUrl) {
+    try {
+      return await stripe.checkout.sessions.create({
+        ...params,
+        consent_collection: { terms_of_service: "required" },
+        custom_text: {
+          terms_of_service_acceptance: {
+            message: `${CREATOR_PACK_COOLING_OFF_WORDING} [Terms of Use](${termsUrl})`,
+          },
+        },
+      });
+    } catch (err) {
+      if (!stripeTermsUrlMissing(err)) throw err;
+      console.error(
+        "[creator-packs] STRIPE_TERMS_OF_SERVICE_URL is set, but Stripe has no matching terms URL in the Dashboard. The buyer's consent is already stored on the session.",
+      );
+    }
+  }
+  return stripe.checkout.sessions.create({
+    ...params,
+    custom_text: { submit: { message: CREATOR_PACK_COOLING_OFF_WORDING } },
   });
 }
 
@@ -785,6 +903,11 @@ export async function recordCreatorPackCheckout(
   }
   const split = splitSalePence(expected);
   const { paymentIntentId, transferId } = await transferIdForSession(session);
+  const consent = coolingOffRecord(session.metadata);
+  if (!consent) {
+    console.error("[creator-packs] paid session has no cooling-off consent record");
+  }
+  const stripeAccepted = session.consent?.terms_of_service === "accepted" ? true : null;
   const sql = await getSql();
   const saleId = randomUUID();
   await sql.query(
@@ -792,8 +915,9 @@ export async function recordCreatorPackCheckout(
        id, pack_id, buyer_user_id, channel, amount_pence, currency,
        creator_share_pence, platform_share_pence,
        stripe_checkout_session_id, stripe_payment_intent_id, stripe_transfer_id,
-       transferred_at
-     ) values ($1, $2, $3, 'web', $4, 'gbp', $5, $6, $7, $8, $9, now())
+       transferred_at, cooling_off_version, cooling_off_wording, cooling_off_accepted_at,
+       cooling_off_stripe_accepted
+     ) values ($1, $2, $3, 'web', $4, 'gbp', $5, $6, $7, $8, $9, now(), $10, $11, $12, $13)
      on conflict do nothing`,
     [
       saleId,
@@ -805,6 +929,10 @@ export async function recordCreatorPackCheckout(
       session.id,
       paymentIntentId,
       transferId,
+      consent?.version ?? null,
+      consent?.wording ?? null,
+      consent?.acceptedAt ?? null,
+      stripeAccepted,
     ],
   );
   await sql.query(
@@ -815,7 +943,83 @@ export async function recordCreatorPackCheckout(
      on conflict do nothing`,
     [buyerId, packId],
   );
+  try {
+    await sendCreatorPackConfirmation(sql, {
+      buyerId,
+      packId,
+      amountPence: expected,
+      wording: consent?.wording ?? null,
+    });
+  } catch (err) {
+    console.error("[creator-packs] confirmation email", err);
+  }
   return "recorded";
+}
+
+function paidOnLabel(value: Date | string): string {
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Europe/London",
+  }).format(date);
+}
+
+/**
+ * One email per website sale. The timestamp claim is the lock, so a webhook
+ * retry does not send a second copy. No provider, or a failed send, clears the
+ * lock when nothing went out. This never throws to the caller.
+ */
+async function sendCreatorPackConfirmation(
+  sql: Sql,
+  input: { buyerId: string; packId: string; amountPence: number; wording: string | null },
+): Promise<void> {
+  if (!transactionalEmailReady()) {
+    console.info("[email] creator pack confirmation skipped: no email provider");
+    return;
+  }
+  const claimed = await sql.query<{
+    id: string;
+    created_at: Date | string;
+    pack_name: string;
+    cooling_off_wording: string | null;
+    email: string | null;
+  }>(
+    `update creator_sales s
+        set confirmation_emailed_at = now()
+       from creator_packs p, "user" u
+      where s.buyer_user_id = $1
+        and s.pack_id = $2
+        and s.channel = 'web'
+        and s.confirmation_emailed_at is null
+        and p.id = s.pack_id
+        and u.id = s.buyer_user_id
+      returning s.id, s.created_at, p.name as pack_name, s.cooling_off_wording, u.email`,
+    [input.buyerId, input.packId],
+  );
+  const row = claimed[0];
+  if (!row) return;
+  const to = row.email?.trim() ?? "";
+  if (!to.includes("@")) {
+    console.error("[email] creator pack confirmation has no buyer address");
+    return;
+  }
+  const wording = (row.cooling_off_wording ?? input.wording ?? CREATOR_PACK_COOLING_OFF_WORDING).trim();
+  const mail = creatorPackPurchaseMail({
+    to,
+    packName: row.pack_name,
+    priceLabel: formatPenceLabel(input.amountPence),
+    paidOn: paidOnLabel(row.created_at),
+    packUrl: `${SITE_URL}/creator-packs/pack/${input.packId}`,
+    termsUrl: `${SITE_URL}/terms#creator-learning-packs`,
+    coolingOffWording: wording,
+  });
+  const sent = await deliverCreatorPackPurchaseEmail(mail);
+  if (!sent) {
+    await sql.query(`update creator_sales set confirmation_emailed_at = null where id = $1`, [row.id]);
+  }
 }
 
 export async function confirmCreatorCheckoutResponse(request: Request): Promise<Response> {
@@ -839,7 +1043,12 @@ export async function confirmCreatorCheckoutResponse(request: Request): Promise<
   const user = await signedInUser(request);
   const buyerId = session.metadata.userId?.trim() || "";
   if (!user || user.id !== buyerId) return json({ ok: false }, 403);
-  return json({ ok: true, packId: session.metadata.packId });
+  const consent = coolingOffRecord(session.metadata);
+  return json({
+    ok: true,
+    packId: session.metadata.packId,
+    coolingOffWording: consent?.wording ?? null,
+  });
 }
 
 export async function syncCreatorConnectAccount(account: Stripe.Account): Promise<void> {

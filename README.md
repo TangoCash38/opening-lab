@@ -30,12 +30,16 @@ On Vercel, set **`RESEND_API_KEY`** so Opening Lab can send:
 
 - Welcome after someone creates an email account
 - Lab+ welcome after they subscribe
-- Pack confirmation after they buy a pack
+- Pack confirmation after they buy a drill pack
+- Creator learning pack confirmation after a website purchase (the learning pack name, the price paid, the date, a link to open it, the cooling-off confirmation, and a link to the terms)
 
 From: `Opening Lab <support@openinglab.co.uk>`.  
-Without the key the site still works; emails are skipped.
+Without the key the site still works; emails are skipped. A Stripe retry does not send the creator learning pack confirmation twice.
 
 Optional fallback if you already have a mailbox: `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`.
+Optional from-address override: `EMAIL_FROM`.
+
+Optional Stripe terms checkbox for creator learning pack checkout: `STRIPE_TERMS_OF_SERVICE_URL`. Set it to an https URL, and save that same URL in the Stripe Dashboard under public details (for example `https://www.openinglab.co.uk/terms`). When it is set, Stripe Checkout asks the buyer to accept the terms before paying. When it is unset, the tick on the learning pack page is the record. If Stripe rejects the checkbox because the Dashboard URL is missing, checkout still opens.
 
 ## Deploy to Vercel
 

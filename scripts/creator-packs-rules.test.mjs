@@ -21,8 +21,28 @@ test("creator agreement is private, linked, and required before submit", () => {
   assert.match(page, /only on Opening Lab/);
   assert.match(page, /Stripe Connect/);
   assert.match(page, /once a month/);
-  assert.match(page, /you own the lines/);
-  assert.match(page, /may send a learning pack back, or remove it/);
+  assert.match(page, /You keep ownership/);
+  assert.match(page, /you have not copied text, annotations/);
+  assert.match(page, /worldwide, non-exclusive licence/);
+  assert.match(page, /buyers who already bought it/);
+  assert.match(page, /moral rights/);
+  assert.match(page, /reasonable legal costs/);
+  assert.match(page, /support@openinglab.co.uk/);
+  assert.match(page, /remove a live learning pack/);
+  assert.match(src("src/lib/creator-packs-agreement.ts"), /2026-12-03/);
+  assert.doesNotMatch(src("src/lib/creator-packs-agreement.ts"), /2026-11-30/);
+  assert.match(page, /ceasing to trade/);
+  assert.match(page, /Keep your own copies/);
+  assert.match(page, /licence in Your/);
+  assert.match(src("src/routes/terms.tsx"), /within 30 days of your purchase/);
+  assert.match(src("src/routes/terms.tsx"), /your rights as a UK consumer/);
+  assert.match(src("src/routes/terms.tsx"), /You do not own the/);
+  assert.match(server, /STRIPE_TERMS_OF_SERVICE_URL/);
+  assert.match(server, /confirmation_emailed_at is null/);
+  assert.match(src("src/lib/email.server.ts"), /creatorPackPurchaseMail/);
+  assert.match(src("src/lib/email.server.ts"), /Before you paid, you confirmed/);
+  assert.match(src("src/lib/email.server.ts"), /Terms of Use/);
+  assert.match(src("migrations/0016_creator_pack_confirmation.sql"), /confirmation_emailed_at/);
   assert.match(page, /share of that refund is reversed/);
   assert.match(page, /Tax on your share is your responsibility/);
   assert.match(page, /checked by a solicitor/);
@@ -31,7 +51,52 @@ test("creator agreement is private, linked, and required before submit", () => {
   assert.match(editor, /\/creator-packs\/agreement/);
   assert.match(editor, /data-creator-accept/);
   assert.match(server, /acceptedAgreement/);
+  assert.match(server, /creator_agreement_acceptances/);
   assert.match(server, /CREATOR_SUBMIT_LIMIT/);
+  assert.match(server, /coolingOffAccepted/);
+  assert.match(server, /consent_collection/);
+  assert.doesNotMatch(src("src/lib/stripe.server.ts"), /consent_collection|coolingOffAccepted/);
+  assert.match(src("migrations/0015_creator_pack_consent.sql"), /creator_agreement_acceptances/);
+  assert.match(src("migrations/0015_creator_pack_consent.sql"), /cooling_off_accepted_at/);
+  assert.match(src("src/routes/terms.tsx"), /title="Creator learning packs"/);
+  assert.match(src("src/routes/terms.tsx"), /Opening Lab is the seller/);
+  assert.doesNotMatch(src("src/routes/terms.tsx"), /—|–/);
+});
+
+test("cooling-off consent is recorded and repeated on the confirmation", () => {
+  const run = spawnSync(
+    process.execPath,
+    [
+      "--experimental-strip-types",
+      "--input-type=module",
+      "-e",
+      `
+        import {
+          CREATOR_PACK_COOLING_OFF_VERSION,
+          CREATOR_PACK_COOLING_OFF_WORDING,
+          coolingOffRecord,
+          creatorPackPurchaseConfirmation,
+        } from "./src/lib/creator-packs-cooling-off.ts";
+        if (CREATOR_PACK_COOLING_OFF_VERSION !== "2026-11-30") process.exit(2);
+        if (!CREATOR_PACK_COOLING_OFF_WORDING.includes("14-day right to cancel")) process.exit(3);
+        if (/[\\u2013\\u2014]/.test(CREATOR_PACK_COOLING_OFF_WORDING)) process.exit(4);
+        const saved = coolingOffRecord({
+          coolingOffVersion: "2026-11-30",
+          coolingOffWording: CREATOR_PACK_COOLING_OFF_WORDING,
+          coolingOffAcceptedAt: "2026-11-30T12:00:00.000Z",
+        });
+        if (!saved || saved.acceptedAt !== "2026-11-30T12:00:00.000Z") process.exit(5);
+        if (coolingOffRecord({ coolingOffVersion: "2026-11-30" })) process.exit(6);
+        if (coolingOffRecord(null)) process.exit(7);
+        const note = creatorPackPurchaseConfirmation(CREATOR_PACK_COOLING_OFF_WORDING);
+        if (!note.startsWith("Payment received. This learning pack is unlocked.")) process.exit(8);
+        if (!note.includes(CREATOR_PACK_COOLING_OFF_WORDING)) process.exit(9);
+        if (creatorPackPurchaseConfirmation(null) !== "Payment received. This learning pack is unlocked.") process.exit(10);
+      `,
+    ],
+    { cwd: root, encoding: "utf8" },
+  );
+  assert.equal(run.status, 0, run.stderr || run.stdout);
 });
 
 test("split, review, refund, and Play tiers", () => {
