@@ -10,6 +10,7 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 import { COLOR_SCHEME_BOOT_SCRIPT } from "@/lib/color-scheme";
+import { OG_IMAGE, documentHead, pathnameFromMatches } from "@/lib/seo";
 
 /**
  * First paint in the Play WebView is white until the stylesheet arrives.
@@ -72,44 +73,44 @@ function readBooted(): boolean {
 }
 
 const APP_NAME = "Opening Lab";
-const host = import.meta.env.VITE_PUBLIC_HOSTNAME;
-const ogImage = host ? `https://${host}/og.jpg` : undefined;
 
 export const Route = createRootRoute({
-  head: () => ({
-    meta: [
+  head: ({ matches }) => {
+    const doc = documentHead(pathnameFromMatches(matches));
+    return {
+      meta: [
       { charSet: "utf-8" },
       {
         name: "viewport",
         content:
           "width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1",
       },
-      { title: APP_NAME },
-      {
-        name: "description",
-        content:
-          "Opening Lab also has great, effective free learning tools: Square Memory and Position Recall, plus chess opening drill packs.",
-      },
+      { title: doc.title },
+      { name: "description", content: doc.description },
+      ...(doc.robots ? [{ name: "robots", content: doc.robots }] : []),
       { name: "apple-mobile-web-app-title", content: APP_NAME },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "theme-color", content: "#141210" },
       { property: "og:type", content: "website" },
-      { property: "og:title", content: APP_NAME },
-      {
-        property: "og:description",
-        content:
-          "Opening Lab also has great, effective free learning tools: Square Memory and Position Recall, plus chess opening drill packs.",
-      },
-      ...(ogImage
-        ? [
-            { property: "og:image", content: ogImage },
-            { property: "og:image:width", content: "1200" },
-            { property: "og:image:height", content: "630" },
-          ]
-        : []),
-    ],
-    links: [
+      { property: "og:site_name", content: APP_NAME },
+      { property: "og:title", content: doc.title },
+      { property: "og:description", content: doc.description },
+      ...(doc.canonical ? [{ property: "og:url", content: doc.canonical }] : []),
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: doc.title },
+      { name: "twitter:description", content: doc.description },
+      { name: "twitter:image", content: OG_IMAGE },
+      ],
+      scripts: doc.jsonLd.map((block) => ({
+        type: "application/ld+json",
+        children: JSON.stringify(block).replace(/</g, "\\u003c"),
+      })),
+      links: [
+      ...(doc.canonical ? [{ rel: "canonical", href: doc.canonical }] : []),
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       /* Dynamic PWA manifest for install / home-screen */
       { rel: "manifest", href: "/manifest.webmanifest" },
@@ -120,8 +121,9 @@ export const Route = createRootRoute({
         href: "https://fonts.gstatic.com",
         crossOrigin: "anonymous",
       },
-    ],
-  }),
+      ],
+    };
+  },
   component: RootDocument,
 });
 

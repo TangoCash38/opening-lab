@@ -97,7 +97,7 @@ test("every Grandmaster Vision diagram is a legal chess position in its level ba
 
 test("the page is a self-paced rebuild with a tray, a shutter, and a score", () => {
   assert.match(page, /createFileRoute\("\/grandmaster-vision"\)/);
-  assert.match(page, /Grandmaster Vision · Opening Lab/);
+  assert.match(page, /Position Recall \| Opening Lab/);
   assert.match(page, /data-surface="website"/);
   assert.doesNotMatch(view, /SNAPSHOT_MS/);
   assert.match(view, /I'm Ready!/);

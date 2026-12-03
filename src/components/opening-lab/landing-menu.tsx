@@ -90,6 +90,17 @@ export function LandingMenu({ onCreateOwn, onReport, onSupport, onFeedback }: Pr
               {onWebsite ? (
                 <>
                   <Link
+                    to="/openings"
+                    className="home-menu-item no-underline"
+                    data-menu-openings
+                    onClick={(event) => {
+                      event.preventDefault();
+                      window.location.assign("/openings");
+                    }}
+                  >
+                    Openings
+                  </Link>
+                  <Link
                     to="/grandmaster-vision"
                     className="home-menu-item no-underline"
                     data-menu-vision
