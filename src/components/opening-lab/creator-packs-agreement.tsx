@@ -83,7 +83,8 @@ export function CreatorPacksAgreement() {
           <p>(f) you will tell us straight away if you learn that any of these promises is untrue.</p>
           <p>
             <strong>Licence to Opening Lab.</strong> You give Opening Lab a worldwide, non-exclusive licence, while
-            your learning pack is on sale and afterwards for buyers who already bought it, to host, copy, display,
+            your learning pack is on sale and afterwards for buyers who already bought it, for as long as Opening Lab
+            still offers the service, to host, copy, display,
             format, translate, narrate (including with a synthetic voice), adapt for different screens and app
             versions, edit for accuracy or style, correct, promote and sell Your Content, and to let buyers use it
             on Opening Lab. You also allow us to show your display name, learning pack name and short extracts to
@@ -150,6 +151,26 @@ export function CreatorPacksAgreement() {
         <li>
           <h2>Tax</h2>
           <p>Tax on your share is your responsibility. Opening Lab does not withhold tax for you.</p>
+        </li>
+        <li>
+          <h2>If Opening Lab closes</h2>
+          <p>
+            Opening Lab may suspend, change, or close creator learning packs, the website, or the app at any time and
+            for any reason. That includes removal from an app store, or Opening Lab ceasing to trade.
+          </p>
+          <p>
+            If we do, we owe you nothing further, except your share of completed sales that has not been refunded. We
+            do not have to keep hosting your learning packs, return them, export them, or deliver the content.
+          </p>
+          <p>
+            You keep your own copyright and other rights in Your Content. Keep your own copies. The licence in Your
+            content ends when we close creator learning packs, the website, or the app. While we still offer the
+            service, buyers who already bought a learning pack keep the access described in Your content.
+          </p>
+          <p>
+            Nothing in this clause limits liability for fraud, or for death or personal injury caused by negligence,
+            or any other liability the law does not allow us to limit.
+          </p>
         </li>
       </ul>
       <p className="creator-packs-note">

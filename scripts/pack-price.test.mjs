@@ -217,7 +217,7 @@ test("Buy all packs is £10.99 one-time checkout kind", () => {
     /Buy all packs for £10\.99 \(UK\) is a one-time purchase \(Google Play\s+Billing in the Play app, or Stripe on the website\)\. It is not a\s+subscription and not a lifetime licence/,
   );
   assert.match(terms, /does not include products that are not drill packs \(for example\s+Lessons, if offered later\)/);
-  assert.match(terms, /30 November 2026/);
+  assert.match(terms, /3 December 2026/);
   assert.match(terms, /not a lifetime licence/);
   assert.doesNotMatch(terms, /forever/i);
   const lessons = readFileSync(join(root, "src/lib/lesson-products.ts"), "utf8");

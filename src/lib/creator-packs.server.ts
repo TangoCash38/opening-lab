@@ -37,6 +37,12 @@ import { splitSalePence } from "@/lib/creator-packs-payout";
 import { reversalForRefund } from "@/lib/creator-packs-refund";
 import { reviewDecision } from "@/lib/creator-packs-review-decision";
 import { formatPenceLabel, type PackReviewStatus } from "@/lib/creator-packs-review";
+import {
+  SITE_URL,
+  creatorPackPurchaseMail,
+  deliverCreatorPackPurchaseEmail,
+  transactionalEmailReady,
+} from "@/lib/email.server";
 import { firstPurchaseLink } from "@/lib/creator-packs-text";
 
 const PACK_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -742,8 +748,31 @@ function stripeTermsUrlMissing(err: unknown): boolean {
 }
 
 /**
+ * Optional. When set to an https URL, Checkout asks the buyer to accept terms
+ * as well as the cooling-off sentence. The same URL must also be saved in the
+ * Stripe Dashboard under public details, or Stripe rejects the checkbox and we
+ * fall back to the tick already stored on Opening Lab.
+ * Unset: do not ask Stripe for that checkbox.
+ */
+function stripeTermsOfServiceUrl(): string | null {
+  const value = env("STRIPE_TERMS_OF_SERVICE_URL");
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:") {
+      console.error("[creator-packs] STRIPE_TERMS_OF_SERVICE_URL must start with https");
+      return null;
+    }
+    return url.toString();
+  } catch {
+    console.error("[creator-packs] STRIPE_TERMS_OF_SERVICE_URL is not a valid URL");
+    return null;
+  }
+}
+
+/**
  * Paid website checkout only. The buyer has already ticked the cooling-off box.
- * Stripe also asks for that consent when the account has a terms of service URL.
+ * Stripe also asks for terms when STRIPE_TERMS_OF_SERVICE_URL is set.
  * Drill packs, lessons, and Play Billing do not use this session.
  */
 async function createPaidCreatorCheckoutSession(input: {
@@ -800,24 +829,29 @@ async function createPaidCreatorCheckoutSession(input: {
     metadata,
   };
   const stripe = stripeClient();
-  try {
-    return await stripe.checkout.sessions.create({
-      ...params,
-      consent_collection: { terms_of_service: "required" },
-      custom_text: {
-        terms_of_service_acceptance: { message: CREATOR_PACK_COOLING_OFF_WORDING },
-      },
-    });
-  } catch (err) {
-    if (!stripeTermsUrlMissing(err)) throw err;
-    console.error(
-      "[creator-packs] Stripe has no terms of service URL. The buyer's consent is already stored on the session.",
-    );
-    return stripe.checkout.sessions.create({
-      ...params,
-      custom_text: { submit: { message: CREATOR_PACK_COOLING_OFF_WORDING } },
-    });
+  const termsUrl = stripeTermsOfServiceUrl();
+  if (termsUrl) {
+    try {
+      return await stripe.checkout.sessions.create({
+        ...params,
+        consent_collection: { terms_of_service: "required" },
+        custom_text: {
+          terms_of_service_acceptance: {
+            message: `${CREATOR_PACK_COOLING_OFF_WORDING} [Terms of Use](${termsUrl})`,
+          },
+        },
+      });
+    } catch (err) {
+      if (!stripeTermsUrlMissing(err)) throw err;
+      console.error(
+        "[creator-packs] STRIPE_TERMS_OF_SERVICE_URL is set, but Stripe has no matching terms URL in the Dashboard. The buyer's consent is already stored on the session.",
+      );
+    }
   }
+  return stripe.checkout.sessions.create({
+    ...params,
+    custom_text: { submit: { message: CREATOR_PACK_COOLING_OFF_WORDING } },
+  });
 }
 
 async function transferIdForSession(session: Stripe.Checkout.Session): Promise<{
@@ -909,7 +943,83 @@ export async function recordCreatorPackCheckout(
      on conflict do nothing`,
     [buyerId, packId],
   );
+  try {
+    await sendCreatorPackConfirmation(sql, {
+      buyerId,
+      packId,
+      amountPence: expected,
+      wording: consent?.wording ?? null,
+    });
+  } catch (err) {
+    console.error("[creator-packs] confirmation email", err);
+  }
   return "recorded";
+}
+
+function paidOnLabel(value: Date | string): string {
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Europe/London",
+  }).format(date);
+}
+
+/**
+ * One email per website sale. The timestamp claim is the lock, so a webhook
+ * retry does not send a second copy. No provider, or a failed send, clears the
+ * lock when nothing went out. This never throws to the caller.
+ */
+async function sendCreatorPackConfirmation(
+  sql: Sql,
+  input: { buyerId: string; packId: string; amountPence: number; wording: string | null },
+): Promise<void> {
+  if (!transactionalEmailReady()) {
+    console.info("[email] creator pack confirmation skipped: no email provider");
+    return;
+  }
+  const claimed = await sql.query<{
+    id: string;
+    created_at: Date | string;
+    pack_name: string;
+    cooling_off_wording: string | null;
+    email: string | null;
+  }>(
+    `update creator_sales s
+        set confirmation_emailed_at = now()
+       from creator_packs p, "user" u
+      where s.buyer_user_id = $1
+        and s.pack_id = $2
+        and s.channel = 'web'
+        and s.confirmation_emailed_at is null
+        and p.id = s.pack_id
+        and u.id = s.buyer_user_id
+      returning s.id, s.created_at, p.name as pack_name, s.cooling_off_wording, u.email`,
+    [input.buyerId, input.packId],
+  );
+  const row = claimed[0];
+  if (!row) return;
+  const to = row.email?.trim() ?? "";
+  if (!to.includes("@")) {
+    console.error("[email] creator pack confirmation has no buyer address");
+    return;
+  }
+  const wording = (row.cooling_off_wording ?? input.wording ?? CREATOR_PACK_COOLING_OFF_WORDING).trim();
+  const mail = creatorPackPurchaseMail({
+    to,
+    packName: row.pack_name,
+    priceLabel: formatPenceLabel(input.amountPence),
+    paidOn: paidOnLabel(row.created_at),
+    packUrl: `${SITE_URL}/creator-packs/pack/${input.packId}`,
+    termsUrl: `${SITE_URL}/terms#creator-learning-packs`,
+    coolingOffWording: wording,
+  });
+  const sent = await deliverCreatorPackPurchaseEmail(mail);
+  if (!sent) {
+    await sql.query(`update creator_sales set confirmation_emailed_at = null where id = $1`, [row.id]);
+  }
 }
 
 export async function confirmCreatorCheckoutResponse(request: Request): Promise<Response> {

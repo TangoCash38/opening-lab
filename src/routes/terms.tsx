@@ -7,7 +7,7 @@ export const Route = createFileRoute("/terms")({
 
 function Terms() {
   return (
-    <LegalPage title="Terms of Use" updated="30 November 2026">
+    <LegalPage title="Terms of Use" updated="3 December 2026">
       <p>
         These terms cover your use of Opening Lab, a strict chess opening
         trainer.
@@ -193,8 +193,23 @@ function Terms() {
         </p>
         <p>
           If the creator withdraws a learning pack, or Opening Lab removes it
-          from sale, buyers who already bought it keep access. It is no longer
-          offered to new buyers.
+          from sale, new buyers cannot purchase it. While Opening Lab still
+          offers the service, buyers who already bought it keep access.
+        </p>
+        <p>
+          A purchase gives you access for as long as Opening Lab offers the
+          service. Where we can, we will give you reasonable notice before we
+          close the service or take that access away. You do not own the
+          learning pack, and we do not give you a file to download or keep.
+        </p>
+        <p>
+          If we take away your access to a learning pack you bought, or we
+          close the service, within 30 days of your purchase, you can ask us
+          for a refund of the price you paid. After those 30 days, that closure
+          or removal does not by itself give you a further refund. Nothing in
+          this section takes away your rights as a UK consumer. Those rights
+          include a remedy where the learning pack is faulty or not as
+          described, and the cooling-off rules where they still apply.
         </p>
       </LegalSection>
 
@@ -211,6 +226,16 @@ function Terms() {
         <p>
           We may add, change, or remove packs and lines. Training progress
           stays on your device unless you clear it.
+        </p>
+        <p>
+          You can use what you buy for as long as we keep Opening Lab available
+          to you. Where we can, we will give you reasonable notice before we
+          close the website or the app. A purchase does not make you the owner
+          of the lines, and we do not have to give you a file to download. If
+          we close the service, your rights as a UK consumer are unchanged. Buy
+          all packs keeps the promise in Buy all packs. Creator learning packs
+          follow the rule in Creator learning packs, including a refund when
+          access ends within 30 days of purchase.
         </p>
       </LegalSection>
 

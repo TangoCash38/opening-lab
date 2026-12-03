@@ -311,6 +311,49 @@ export async function sendPackEmail(to: string, packName: string): Promise<void>
   await sendMail(packMail(to, packName));
 }
 
+export function transactionalEmailReady(): boolean {
+  return hasResend() || hasSmtp();
+}
+
+/** Buyer confirmation after a paid creator learning pack. Drill pack mail is separate. */
+export function creatorPackPurchaseMail(input: {
+  to: string;
+  packName: string;
+  priceLabel: string;
+  paidOn: string;
+  packUrl: string;
+  termsUrl: string;
+  coolingOffWording: string;
+}): Mail {
+  const text =
+    `${input.packName} is unlocked on your Opening Lab account.\n\n` +
+    `You paid ${input.priceLabel} on ${input.paidOn}.\n\n` +
+    `Open your learning pack:\n${input.packUrl}\n\n` +
+    `Before you paid, you confirmed: ${input.coolingOffWording}\n\n` +
+    `Terms of Use: ${input.termsUrl}\n\n` +
+    "If you need a hand, email support@openinglab.co.uk.";
+  const html =
+    `${escapeHtml(input.packName)} is unlocked on your Opening Lab account.<br><br>` +
+    `You paid ${escapeHtml(input.priceLabel)} on ${escapeHtml(input.paidOn)}.<br><br>` +
+    `Before you paid, you confirmed: ${escapeHtml(input.coolingOffWording)}<br><br>` +
+    `<a href="${escapeHtml(input.termsUrl)}">Terms of Use</a><br><br>` +
+    "If you need a hand, email support@openinglab.co.uk.";
+  return {
+    to: input.to,
+    subject: `${input.packName} is unlocked`,
+    text: layoutText(text),
+    html: layoutHtml(html, { href: input.packUrl, label: "Open this learning pack" }),
+  };
+}
+
+export async function deliverCreatorPackPurchaseEmail(mail: Mail): Promise<boolean> {
+  if (!transactionalEmailReady()) {
+    warnNoProviderOnce();
+    return false;
+  }
+  return deliverMail(mail);
+}
+
 export function resetPasswordMail(to: string, resetUrl: string): Mail {
   const text =
     "Reset your Opening Lab password with this link. It expires in about 1 hour.\n\n" +
