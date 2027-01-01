@@ -183,9 +183,9 @@ test("Buy all packs is £10.99 one-time checkout kind", () => {
   assert.match(offer, /PRICE_BUY_ALL/);
   assert.match(
     offer,
-    /Unlocks every drill pack available now and any future drill packs\. Not Lessons\./,
+    /Every drill pack available now, plus any drill packs we add later\. Lessons not included\./,
   );
-  assert.match(offer, /One-time purchase\. Not a subscription\. Not lifetime access\./);
+  assert.match(offer, /One-time purchase\. No subscription\./);
   assert.doesNotMatch(offer, /Play on/);
   const landing = readFileSync(join(root, "src/components/opening-lab/home-intro.tsx"), "utf8");
   const list = readFileSync(join(root, "src/components/opening-lab/pack-list.tsx"), "utf8");
@@ -200,7 +200,7 @@ test("Buy all packs is £10.99 one-time checkout kind", () => {
   assert.match(catalogSrc, /BUY_ALL_FOR_SALE = true/);
   assert.match(
     terms,
-    /Buy all packs for £10\.99 \(UK\) is on sale as a one-time purchase: it unlocks\s+every drill pack available now and any future drill packs we add\s+later\./,
+    /Buy all packs for £10\.99 \(UK\) is\s+a one-time purchase: it unlocks\s+every drill pack available\s+now and any future drill packs we add\s+later\./,
   );
   assert.match(
     terms,
@@ -214,11 +214,16 @@ test("Buy all packs is £10.99 one-time checkout kind", () => {
   assert.doesNotMatch(terms, /Packs you already bought together/);
   assert.match(
     terms,
-    /Buy all packs for £10\.99 \(UK\) is a one-time purchase \(Google Play\s+Billing in the Play app, or Stripe on the website\)\. It is not a\s+subscription and not a lifetime licence/,
+    /Buy all packs for £10\.99 \(UK\) is a one-time purchase \(Google Play\s+Billing in the Play app, or Stripe on the website\)\. It is not a\s+subscription\./,
   );
-  assert.match(terms, /does not include products that are not drill packs \(for example\s+Lessons, if offered later\)/);
-  assert.match(terms, /3 December 2026/);
-  assert.match(terms, /not a lifetime licence/);
+  assert.match(terms, /Lessons and creator learning packs are not included\./);
+  assert.match(terms, /1 January 2027/);
+  assert.doesNotMatch(terms, /lifetime/i);
+  assert.doesNotMatch(terms, /no further refund is due/);
+  assert.match(terms, /at least 60 days&apos; notice/);
+  assert.match(terms, /id="if-opening-lab-closes"/);
+  assert.doesNotMatch(offer, /On sale|lifetime/i);
+  assert.match(offer, /data-buy-all-terms/);
   assert.doesNotMatch(terms, /forever/i);
   const lessons = readFileSync(join(root, "src/lib/lesson-products.ts"), "utf8");
   assert.match(lessons, /LESSONS_ENABLED: boolean = false/);

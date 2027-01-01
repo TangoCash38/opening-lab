@@ -3827,6 +3827,20 @@ html[data-color-scheme="dark"] .app-shell--landing {
   line-height: 1.35;
 }
 
+.buy-all-offer-terms {
+  margin: 0.35rem 0 0;
+  padding: 0 0.2rem;
+  text-align: end;
+  font-size: 0.74rem;
+}
+
+.buy-all-offer-terms-link {
+  color: var(--color-fg-muted);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .buy-all-offer-error {
   margin: 0.45rem 0 0;
   color: var(--color-danger);

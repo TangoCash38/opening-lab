@@ -1,5 +1,7 @@
 import { PRICE_BUY_ALL } from "@/data/pricing";
+import { Link } from "@tanstack/react-router";
 import { canPurchaseBuyAll } from "@/lib/catalog";
+import { openLegalDocument } from "@/lib/legal-nav";
 import { useT } from "@/lib/i18n";
 
 type Props = {
@@ -23,19 +25,29 @@ export function BuyAllOffer({ onBuy, busy = false, error = null, hidden = false 
         onClick={onBuy}
         disabled={busy}
       >
-        <span className="buy-all-offer-kicker">{t("On sale")}</span>
         <span className="buy-all-offer-title">
           {t("Buy all · {price}", { price: PRICE_BUY_ALL })}
         </span>
         <span className="buy-all-offer-copy">
           {t(
-            "Unlocks every drill pack available now and any future drill packs. Not Lessons.",
+            "Every drill pack available now, plus any drill packs we add later. Lessons not included.",
           )}
         </span>
         <span className="buy-all-offer-note">
-          {t("One-time purchase. Not a subscription. Not lifetime access.")}
+          {t("One-time purchase. No subscription.")}
         </span>
       </button>
+      <p className="buy-all-offer-terms">
+        <Link
+          to="/terms"
+          hash="buy-all-packs"
+          className="buy-all-offer-terms-link"
+          data-buy-all-terms
+          onClick={openLegalDocument}
+        >
+          {t("See terms")}
+        </Link>
+      </p>
       {error ? (
         <p className="buy-all-offer-error" role="alert">
           {error}

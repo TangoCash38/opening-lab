@@ -17,13 +17,13 @@ export const PRICE_PACK = "£1.99";
 export const PRICE_LESSON_SCOTCH = "£2.99";
 /**
  * One-time Buy all. Unlocks every drill pack available now and any future
- * drill packs. Not Lessons. Not a subscription. Not lifetime access.
- * Matches the 26 September 2026 terms.
+ * drill packs. Lessons not included. One-time purchase, no subscription.
+ * Matches the 1 January 2027 terms.
  */
 export const PRICE_BUY_ALL = "£10.99";
 export const BUY_ALL_NAME = "Buy all packs";
 export const BUY_ALL_STRIPE_DESCRIPTION =
-  "One-time purchase. Unlocks every drill pack available now and any future drill packs. Not Lessons. Not a subscription. Not lifetime access.";
+  "One-time purchase. No subscription. Every drill pack available now, plus any drill packs we add later. Lessons not included.";
 
 /** Full free pack: Italian Game for White (all 10 lines free). */
 export const FREE_PACK_IDS = new Set(["italian-white"]);
