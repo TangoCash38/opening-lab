@@ -16,6 +16,7 @@ import { Route as GrandmasterVisionRouteImport } from './routes/grandmaster-visi
 import { Route as LessonsRouteImport } from './routes/lessons'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as PuzzleRouteImport } from './routes/puzzle'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SquareMemoryRouteImport } from './routes/square-memory'
 import { Route as SquareMemoryLondonRouteImport } from './routes/square-memory-london'
@@ -91,6 +92,11 @@ const LoginRoute = LoginRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PuzzleRoute = PuzzleRouteImport.update({
+  id: '/puzzle',
+  path: '/puzzle',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -312,6 +318,7 @@ export interface FileRoutesByFullPath {
   '/lessons': typeof LessonsRoute
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
+  '/puzzle': typeof PuzzleRoute
   '/reset-password': typeof ResetPasswordRoute
   '/square-memory': typeof SquareMemoryRoute
   '/square-memory-london': typeof SquareMemoryLondonRoute
@@ -362,6 +369,7 @@ export interface FileRoutesByTo {
   '/lessons': typeof LessonsRoute
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
+  '/puzzle': typeof PuzzleRoute
   '/reset-password': typeof ResetPasswordRoute
   '/square-memory': typeof SquareMemoryRoute
   '/square-memory-london': typeof SquareMemoryLondonRoute
@@ -412,6 +420,7 @@ export interface FileRoutesById {
   '/lessons': typeof LessonsRoute
   '/login': typeof LoginRoute
   '/privacy': typeof PrivacyRoute
+  '/puzzle': typeof PuzzleRoute
   '/reset-password': typeof ResetPasswordRoute
   '/square-memory': typeof SquareMemoryRoute
   '/square-memory-london': typeof SquareMemoryLondonRoute
@@ -464,6 +473,7 @@ export interface FileRouteTypes {
     | '/lessons'
     | '/login'
     | '/privacy'
+    | '/puzzle'
     | '/reset-password'
     | '/square-memory'
     | '/square-memory-london'
@@ -514,6 +524,7 @@ export interface FileRouteTypes {
     | '/lessons'
     | '/login'
     | '/privacy'
+    | '/puzzle'
     | '/reset-password'
     | '/square-memory'
     | '/square-memory-london'
@@ -563,6 +574,7 @@ export interface FileRouteTypes {
     | '/lessons'
     | '/login'
     | '/privacy'
+    | '/puzzle'
     | '/reset-password'
     | '/square-memory'
     | '/square-memory-london'
@@ -614,6 +626,7 @@ export interface RootRouteChildren {
   LessonsRoute: typeof LessonsRoute
   LoginRoute: typeof LoginRoute
   PrivacyRoute: typeof PrivacyRoute
+  PuzzleRoute: typeof PuzzleRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SquareMemoryRoute: typeof SquareMemoryRoute
   SquareMemoryLondonRoute: typeof SquareMemoryLondonRoute
@@ -700,6 +713,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/puzzle': {
+      id: '/puzzle'
+      path: '/puzzle'
+      fullPath: '/puzzle'
+      preLoaderRoute: typeof PuzzleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -1066,6 +1086,7 @@ const rootRouteChildren: RootRouteChildren = {
   LessonsRoute: LessonsRoute,
   LoginRoute: LoginRoute,
   PrivacyRoute: PrivacyRoute,
+  PuzzleRoute: PuzzleRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SquareMemoryRoute: SquareMemoryRoute,
   SquareMemoryLondonRoute: SquareMemoryLondonRoute,

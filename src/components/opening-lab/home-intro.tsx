@@ -180,6 +180,19 @@ export function LandingHome({
             <LandingMateDemo />
           </div>
           <div className="landing-under-board" data-landing-under-board>
+            <section className="landing-daily-puzzle" aria-label={t("Daily puzzle")}>
+              <Link
+                to="/puzzle"
+                className="landing-puzzle-card"
+                data-daily-puzzle-entry
+              >
+                <span className="landing-puzzle-kicker">{t("Free")}</span>
+                <span className="landing-puzzle-title">{t("Daily puzzle")}</span>
+                <span className="landing-puzzle-note">
+                  {t("One position a day. Find the best move.")}
+                </span>
+              </Link>
+            </section>
             <section className="landing-square-memory" aria-label="Square Memory">
               <Link
                 to="/square-memory"

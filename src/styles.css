@@ -9011,3 +9011,127 @@ html[data-color-scheme="dark"] .home-overlay-bar .header-home-icon,
 html[data-color-scheme="dark"] .home-sheet-heading .header-home-icon {
   color: var(--color-fg);
 }
+
+/* Daily puzzle */
+.landing-daily-puzzle {
+  margin: 0;
+  width: 100%;
+}
+
+.landing-daily-puzzle .landing-puzzle-card {
+  text-decoration: none;
+}
+
+.daily-puzzle {
+  min-height: 100dvh;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  padding: max(0.75rem, env(safe-area-inset-top, 0px)) max(0.9rem, env(safe-area-inset-right, 0px))
+    max(1.5rem, env(safe-area-inset-bottom, 0px)) max(0.9rem, env(safe-area-inset-left, 0px));
+}
+
+.daily-puzzle-inner {
+  margin: 0 auto;
+  max-width: 460px;
+}
+
+.daily-puzzle-bar {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 0.6rem;
+}
+
+.daily-puzzle-kicker {
+  margin: 0 0 0.15rem;
+  color: #2f5d50;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.daily-puzzle-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.daily-puzzle-date {
+  margin: 0.15rem 0 0;
+  color: var(--color-fg-subtle);
+  font-size: 0.82rem;
+}
+
+.daily-puzzle-prompt {
+  margin: 0.35rem 0 0.75rem;
+  color: var(--color-fg-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.daily-puzzle-board-frame {
+  overflow: hidden;
+  border: 1.5px solid var(--color-border);
+  border-radius: calc(var(--radius-card) + 2px);
+  background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-card);
+}
+
+.daily-puzzle-placeholder {
+  min-height: 360px;
+}
+
+.daily-puzzle-feedback {
+  min-height: 3rem;
+  margin-top: 0.75rem;
+}
+
+.daily-puzzle-wrong {
+  margin: 0;
+  border-radius: 1rem;
+  background: var(--color-bg-subtle);
+  padding: 0.75rem 1rem;
+  color: var(--color-fg-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.daily-puzzle-solved {
+  border-radius: 1rem;
+  background: var(--color-success-soft);
+  padding: 0.85rem 1rem;
+}
+
+.daily-puzzle-solved-title {
+  margin: 0;
+  color: var(--color-success);
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.daily-puzzle-streak {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.daily-puzzle-next,
+.daily-puzzle-streak-live {
+  margin: 0.25rem 0 0;
+  color: var(--color-fg-muted);
+  font-size: 0.84rem;
+}
+
+.daily-puzzle-credit {
+  margin: 1.25rem 0 0;
+  color: var(--color-fg-subtle);
+  font-size: 0.76rem;
+}
+
+.daily-puzzle-credit a {
+  color: inherit;
+  text-decoration: underline;
+}
