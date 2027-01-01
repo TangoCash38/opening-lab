@@ -128,8 +128,8 @@ test("report incorrect line is a support promise, not an automatic store refund"
   assert.match(shell, /setView\("report"\)/);
 });
 
-test("Opening Traps and Caro lead, with real complete % and access borders", () => {
-  const lead = list.indexOf('["opening-traps", "caro-kann-black"]');
+test("Free Italian leads, followed by Opening Traps and Caro, with real complete % and access borders", () => {
+  const lead = list.indexOf('["italian-white", "opening-traps", "caro-kann-black"]');
   const black = list.indexOf(
     'p.section === "black" && p.id !== "vs-london" && p.id !== "caro-kann-black"',
   );
