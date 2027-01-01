@@ -16,6 +16,7 @@ import { packShortLabel } from "@/lib/featured-pack";
 import { useT } from "@/lib/i18n";
 import { creatorPacksPreviewEnabled } from "@/lib/creator-packs-flag";
 import { LESSONS_ENABLED } from "@/lib/lesson-products";
+import { PLAY_STORE_URL } from "@/lib/seo";
 import {
   isPlayApp,
   nextSquareMemoryPreviewTaps,
@@ -124,9 +125,9 @@ export function LandingHome({
       <header className="landing-bar">
         <div className="landing-brand">
           <BrandMark />
-          <span className="landing-wordmark" data-play-memory-preview="" onClick={onWordmarkClick}>
+          <h1 className="landing-wordmark" data-play-memory-preview="" onClick={onWordmarkClick}>
             Opening Lab
-          </span>
+          </h1>
         </div>
         <nav className="landing-nav" aria-label={t("Site")}>
           <span className="landing-nav-links">
@@ -311,6 +312,19 @@ export function LandingHome({
           <Link to="/openings" data-footer-openings>
             Openings
           </Link>
+          {!isPlayApp() ? (
+            <>
+              {" · "}
+              <a
+                href={PLAY_STORE_URL}
+                data-footer-play
+                target="_blank"
+                rel="noopener"
+              >
+                Get Opening Lab on Google Play
+              </a>
+            </>
+          ) : null}
         </p>
       </div>
     </section>

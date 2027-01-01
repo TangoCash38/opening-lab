@@ -3303,6 +3303,10 @@ html[data-color-scheme="dark"] .app-shell--landing {
   object-fit: contain;
 }
 
+h1.landing-wordmark {
+  margin: 0;
+}
+
 .landing-wordmark {
   font-size: 1.22rem;
   font-weight: 750;
