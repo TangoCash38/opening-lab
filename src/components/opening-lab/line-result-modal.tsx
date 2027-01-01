@@ -1,3 +1,4 @@
+import { HomeButton } from "@/components/opening-lab/home-button";
 import { ChevronDown, Maximize2, Minimize2, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useOverlayHistory } from "@/hooks/use-overlay-history";
@@ -216,6 +217,7 @@ export function LineResultModal({
               ) : null}
             </div>
             <div className="flex shrink-0 items-center gap-1">
+
               <button
                 type="button"
                 onClick={restore}
@@ -279,6 +281,7 @@ export function LineResultModal({
             ) : null}
           </div>
           <div className="flex shrink-0 items-center gap-1.5">
+            <HomeButton />
             <button
               type="button"
               onClick={dock}

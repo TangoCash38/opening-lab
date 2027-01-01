@@ -1,3 +1,4 @@
+import { HomeButton } from "@/components/opening-lab/home-button";
 import { useLayoutEffect, useState } from "react";
 import {
   createRootRoute,
@@ -123,7 +124,19 @@ export const Route = createRootRoute({
     ],
   }),
   component: RootDocument,
+  notFoundComponent: NotFoundPage,
 });
+
+function NotFoundPage() {
+  return (
+    <main className="grid min-h-dvh place-items-center bg-bg px-6 text-fg">
+      <div className="w-full max-w-sm space-y-4">
+        <HomeButton className="home-page-button" />
+        <h1 className="font-display text-xl font-bold">Page not found</h1>
+      </div>
+    </main>
+  );
+}
 
 function RootDocument() {
   const [booted, setBooted] = useState(false);

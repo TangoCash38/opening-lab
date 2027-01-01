@@ -1,3 +1,4 @@
+import { HomeButton } from "@/components/opening-lab/home-button";
 import { useEffect, useId, useLayoutEffect, useState } from "react";
 import { Menu } from "lucide-react";
 import { Link } from "@tanstack/react-router";
@@ -83,9 +84,12 @@ export function LandingMenu({ onCreateOwn, onReport, onSupport, onFeedback }: Pr
             data-landing-menu-sheet
             onClick={(event) => event.stopPropagation()}
           >
-            <h2 id={titleId} className="m-0 px-1 pb-2 font-display text-lg font-bold">
+            <div className="home-sheet-heading">
+              <h2 id={titleId} className="m-0 px-1 pb-2 font-display text-lg font-bold">
               {t("Menu")}
             </h2>
+              <HomeButton />
+            </div>
             <div className="flex flex-col gap-1.5">
               {onWebsite ? (
                 <>

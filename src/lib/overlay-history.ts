@@ -227,3 +227,20 @@ export function bindOverlayHistory(
     release: stopOwned,
   };
 }
+
+/** Close every overlay without traversing history, which can cancel Home navigation. */
+export function abandonOverlayHistory(win: WindowLike): void {
+  if (stack && stack.win === win) {
+    for (const entry of stack.entries) entry.active = false;
+    stack.entries = [];
+    maybeUnlisten(stack);
+  }
+  const current = win.history.state;
+  if (current && typeof current === "object" && OVERLAY_HISTORY_KEY in current) {
+    if (typeof window !== "undefined" && win === window) {
+      const next = { ...(current as Record<string, unknown>) };
+      delete next[OVERLAY_HISTORY_KEY];
+      History.prototype.replaceState.call(window.history, next, "");
+    }
+  }
+}

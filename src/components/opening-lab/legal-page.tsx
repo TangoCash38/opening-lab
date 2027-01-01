@@ -1,3 +1,4 @@
+import { HomeButton } from "@/components/opening-lab/home-button";
 import type { ReactNode } from "react";
 
 export function LegalPage({
@@ -13,12 +14,7 @@ export function LegalPage({
   return (
     <main className="relative z-10 min-h-dvh bg-bg px-4 py-8 text-fg">
       <article className="relative z-10 mx-auto max-w-[520px]">
-        <a
-          href="/"
-          className="relative z-20 inline-flex min-h-11 items-center rounded-lg bg-bg-subtle px-3 text-sm font-semibold text-accent no-underline"
-        >
-          ← Home
-        </a>
+        <HomeButton className="home-page-button" />
         <h1 className="mt-4 font-display text-[1.65rem] font-bold tracking-tight">
           {title}
         </h1>

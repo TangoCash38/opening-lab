@@ -1,3 +1,4 @@
+import { HomeButton } from "@/components/opening-lab/home-button";
 import { useLayoutEffect, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { creatorInitials, type CreatorHue } from "@/data/creator-packs-demo";
@@ -5,7 +6,7 @@ import { initBoardTheme } from "@/lib/board-theme";
 import { creatorPacksRoutesOpen } from "@/lib/creator-packs-flag";
 import { CREATOR_PACKS_HELP_EMAIL } from "@/lib/creator-packs-help";
 import { initColorScheme } from "@/lib/color-scheme";
-import { I18nProvider, useT } from "@/lib/i18n";
+import { I18nProvider } from "@/lib/i18n";
 
 export type CreatorPacksScreen =
   | "browse"
@@ -52,9 +53,7 @@ function CreatorPacksClosed() {
   return (
     <main className="creator-packs" data-creator-packs-closed>
       <div className="creator-packs-inner">
-        <Link to="/" className="creator-packs-back">
-          ← Home
-        </Link>
+        <HomeButton className="home-page-button" />
         <h1 className="creator-packs-title">Not on the live site</h1>
         <p className="creator-packs-lede">
           This preview stays off Opening Lab. The live learning packs are unchanged.
@@ -65,13 +64,10 @@ function CreatorPacksClosed() {
 }
 
 function CreatorPacksFrame({ current, children }: RouteProps) {
-  const t = useT();
   return (
     <main className="creator-packs" data-creator-packs-screen={current}>
       <div className="creator-packs-inner">
-        <Link to="/" className="creator-packs-back">
-          {t("← Back")}
-        </Link>
+        <HomeButton className="home-page-button" />
         <aside className="creator-packs-test" data-creator-packs-test role="note">
           <p className="creator-packs-kicker">Test period</p>
           <p>

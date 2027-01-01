@@ -1,3 +1,4 @@
+import { HomeButton } from "@/components/opening-lab/home-button";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronRight, Star, Trash2 } from "lucide-react";
 import { Chess, type Move, type Square } from "chess.js";
@@ -150,13 +151,15 @@ export function CreateOwnView({ onPractice, onHome, initial }: Props) {
     setLastMove(last ? { from: last.from as Square, to: last.to as Square } : null);
   };
 
-  const requestHome = () => {
-    if (!hasUnsavedAuthorPlies(plies, readGymLine())) {
-      onHome();
-      return;
-    }
-    setLeaveOpen(true);
-  };
+  useEffect(() => {
+    const onRequest = (event: Event) => {
+      if (!hasUnsavedAuthorPlies(game.history(), readGymLine())) return;
+      event.preventDefault();
+      setLeaveOpen(true);
+    };
+    window.addEventListener("opening-lab:home-request", onRequest);
+    return () => window.removeEventListener("opening-lab:home-request", onRequest);
+  }, [game]);
 
   const confirmLeave = () => {
     setLeaveOpen(false);
@@ -202,17 +205,6 @@ export function CreateOwnView({ onPractice, onHome, initial }: Props) {
 
   return (
     <div className="create-own" data-create-own data-board-theme="book">
-      <div className="create-own-nav">
-        <button
-          type="button"
-          data-create-own-home
-          onClick={requestHome}
-          aria-label={t("Home")}
-          className="create-own-home"
-        >
-          {t("Home")}
-        </button>
-      </div>
       <div className="create-own-head">
         <h1 className="create-own-title">{t("Create your own")}</h1>
         <p className="create-own-sub">{t("Build a line, then train it.")}</p>
@@ -554,6 +546,7 @@ function RememberModal({
         className="create-own-remember-sheet"
         onClick={(e) => e.stopPropagation()}
       >
+        <HomeButton className="home-page-button" />
         <h2 id="create-own-remembered-title" className="create-own-remember-title">
           {t("Remembered")}
         </h2>

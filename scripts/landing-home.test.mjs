@@ -61,7 +61,7 @@ test("landing matches the signed-off home: live packs, real prices", () => {
 
 test("Home in the app header returns to the landing; landing links stay visible", () => {
   assert.match(shell, /data-header-home/);
-  assert.match(shell, /onClick=\{goHome\}/);
+  assert.match(shell, /<HomeButton[^>]*data-header-home[^>]*onHome=\{goHome\}/);
   assert.match(shell, /setView\("landing"\)/);
   assert.match(shell, /showAppHeader = view !== "landing"/);
   assert.doesNotMatch(shell, /onEnterGym/);
