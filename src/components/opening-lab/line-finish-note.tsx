@@ -1,3 +1,4 @@
+import { HomeOverlayBar } from "@/components/opening-lab/home-button";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Chess } from "chess.js";
@@ -38,6 +39,7 @@ export function LineFinishNote({ name, plies, flip, text, onDone, extra }: Props
       aria-labelledby="line-finish-title"
       data-line-finish-note
     >
+      <HomeOverlayBar />
       <div className="slav-intro-board" data-line-finish-board>
         <ChessBoard
           game={game}

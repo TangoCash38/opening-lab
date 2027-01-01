@@ -1,3 +1,4 @@
+import { HomeButton } from "@/components/opening-lab/home-button";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Maximize2, Minimize2 } from "lucide-react";
 import { Chess, type Square, type Move } from "chess.js";
@@ -1448,6 +1449,7 @@ export function TrainView({ pack, line, onBack, initialMode = "learn", onModeCha
       >
         {boardExpanded ? (
           <>
+            <HomeButton className="home-board-fullscreen" />
             <button
               type="button"
               onClick={() => setBoardExpanded(false)}

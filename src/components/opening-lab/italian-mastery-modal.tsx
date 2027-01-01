@@ -1,3 +1,4 @@
+import { HomeOverlayBar } from "@/components/opening-lab/home-button";
 import { useState } from "react";
 import { Check } from "lucide-react";
 import type { Pack } from "@/data/packs";
@@ -143,7 +144,8 @@ export function ItalianMasteryModal({ pack, onDone, onOpenCaro }: Props) {
           className="w-full max-w-md overflow-hidden rounded-2xl border border-border bg-bg-elevated shadow-2xl"
           data-italian-mastery-card
         >
-          <div className="px-5 pb-5 pt-6">
+          <HomeOverlayBar className="home-overlay-bar--card" />
+          <div className="px-5 pb-5 pt-2">
             <p className="m-0 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-success">
               Opening Lab
             </p>
@@ -190,7 +192,8 @@ export function ItalianMasteryModal({ pack, onDone, onOpenCaro }: Props) {
           className="w-full max-w-md overflow-hidden rounded-2xl border border-border bg-bg-elevated shadow-2xl"
           data-italian-next-card
         >
-          <div className="px-5 pb-5 pt-6">
+          <HomeOverlayBar className="home-overlay-bar--card" />
+          <div className="px-5 pb-5 pt-2">
             <h2
               id="italian-mastery-title"
               className="m-0 font-display text-[1.5rem] font-bold leading-tight tracking-tight text-fg"

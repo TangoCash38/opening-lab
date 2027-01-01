@@ -1,3 +1,4 @@
+import { HomeButton } from "@/components/opening-lab/home-button";
 import { Lock, X } from "lucide-react";
 import { BuyAllOffer } from "./buy-all-offer";
 import { CheckoutLegalLinks } from "./legal-footer";
@@ -80,7 +81,9 @@ export function UnlockModal({
               </p>
             </div>
           </div>
-          <button
+          <div className="flex shrink-0 items-center gap-1">
+            <HomeButton />
+            <button
             type="button"
             onClick={onClose}
             disabled={busy}
@@ -89,6 +92,7 @@ export function UnlockModal({
           >
             <X className="size-4" />
           </button>
+          </div>
         </div>
 
         <div className="space-y-3 px-5 py-5">

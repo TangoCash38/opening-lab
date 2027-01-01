@@ -1,3 +1,4 @@
+import { HomeButton } from "@/components/opening-lab/home-button";
 import { useEffect, useId, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { useOverlayHistory } from "@/hooks/use-overlay-history";
@@ -75,6 +76,7 @@ export function LangToggle({ className }: Props) {
               <h2 id={titleId} className="lang-picker-title">
                 {t("Language")}
               </h2>
+              <HomeButton />
               <button
                 type="button"
                 className="lang-picker-close"

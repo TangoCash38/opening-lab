@@ -1,3 +1,4 @@
+import { HomeButton } from "@/components/opening-lab/home-button";
 import { useLayoutEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { PRICE_LESSON_SCOTCH } from "@/data/pricing";
@@ -40,13 +41,10 @@ export function LessonsFrame({ children }: { children: ReactNode }) {
 }
 
 function LessonsChrome({ children }: { children: ReactNode }) {
-  const t = useT();
   return (
     <div className="lessons-shell" data-surface="website" data-lessons>
       <header className="lessons-bar">
-        <Link to="/" className="lessons-home" data-lessons-home>
-          {t("Home")}
-        </Link>
+        <HomeButton className="lessons-home" data-lessons-home />
         <span className="lessons-wordmark">Opening Lab</span>
       </header>
       <main className="lessons-main">{children}</main>

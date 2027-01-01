@@ -1,5 +1,7 @@
+import { HomeButton } from "@/components/opening-lab/home-button";
+import { HomeNavigationContext, prepareAppHome, stopHomeNarration } from "@/lib/home-navigation";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
-import { CircleHelp, House, UserRound } from "lucide-react";
+import { CircleHelp, UserRound } from "lucide-react";
 import { PACKS, type OpeningLine, type Pack } from "@/data/packs";
 import {
   isComingSoonClosed,
@@ -55,6 +57,17 @@ function scrollAppTop() {
 }
 
 export function OpeningLabApp() {
+  const [homeEpoch, setHomeEpoch] = useState(0);
+  const resetHome = useCallback(() => {
+    prepareAppHome();
+    if (window.location.search || window.location.hash) {
+      window.location.assign("/");
+      return;
+    }
+    setHomeEpoch((epoch) => epoch + 1);
+    scrollAppTop();
+    requestAnimationFrame(() => scrollAppTop());
+  }, []);
   useLayoutEffect(() => {
     const stopBoard = initBoardTheme();
     const stopColor = initColorScheme();
@@ -65,7 +78,9 @@ export function OpeningLabApp() {
   }, []);
   return (
     <I18nProvider>
-      <OpeningLabInner />
+      <HomeNavigationContext.Provider value={resetHome}>
+        <OpeningLabInner key={homeEpoch} />
+      </HomeNavigationContext.Provider>
     </I18nProvider>
   );
 }
@@ -112,6 +127,9 @@ function OpeningLabInner() {
 
   /** Branded landing. Pack list is the gym (`home`), not this. */
   const goHome = () => {
+    if (!window.dispatchEvent(new Event("opening-lab:home-request", { cancelable: true }))) return;
+    prepareAppHome();
+    stopHomeNarration();
     setQueue([]);
     setActive(null);
     setFocusPackId(null);
@@ -318,16 +336,7 @@ function OpeningLabInner() {
           className="app-header-inner mx-auto flex w-full items-center gap-2 px-3 pb-2.5"
           style={{ paddingTop: "0.65rem" }}
         >
-          <button
-            type="button"
-            className="header-home-btn"
-            data-header-home
-            onClick={goHome}
-            aria-label={t("Home")}
-          >
-            <House className="header-home-icon" strokeWidth={1.75} aria-hidden />
-            <span className="header-home-label">{t("Home")}</span>
-          </button>
+          <HomeButton className="app-header-home" data-header-home onHome={goHome} />
           <div className="flex min-w-0 flex-1 items-center gap-2">
             <img
               className="app-header-logo"

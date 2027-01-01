@@ -3008,6 +3008,10 @@ export function useI18n(): I18nContextValue {
   return ctx;
 }
 
+export function useOptionalT(): Translate | null {
+  return useContext(I18nContext)?.t ?? null;
+}
+
 export function useT(): Translate {
   return useI18n().t;
 }

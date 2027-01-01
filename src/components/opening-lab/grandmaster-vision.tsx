@@ -1,5 +1,5 @@
+import { HomeButton } from "@/components/opening-lab/home-button";
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { Link } from "@tanstack/react-router";
 import {
   dismissOnboarding,
   emptyProgress,
@@ -455,9 +455,7 @@ export function GrandmasterVision() {
     >
       <h1 className="gmv-sr">Grandmaster Vision</h1>
       <header className="gmv-bar">
-        <Link to="/" className="gmv-home" data-gmv-home aria-label="Home">
-          Home
-        </Link>
+        <HomeButton className="gmv-home" data-gmv-home />
         <div className="gmv-pills" ref={pillsRef} data-gmv-levels role="tablist" aria-label="Levels">
           {LEVEL_INFO.map((info) => {
             const unlocked = isLevelUnlocked(progress, info.level);
@@ -597,6 +595,7 @@ export function GrandmasterVision() {
 
       {showIntro ? (
         <div className="gmv-modal gmv-intro" data-gmv-intro role="dialog" aria-modal="true" aria-labelledby="gmv-intro-title">
+          <HomeButton className="gmv-modal-home" />
           <section className="gmv-modal-card gmv-intro-card">
             <h2 id="gmv-intro-title">Position Recall Training</h2>
             <p>
@@ -646,6 +645,7 @@ export function GrandmasterVision() {
             setScoreOpen(false);
           }}
         >
+          <HomeButton className="gmv-modal-home" />
           <section className="gmv-modal-card" data-gmv-score>
             <div className="gmv-stars" data-gmv-stars={round.stars} aria-label={`${round.stars} stars`}>
               {[1, 2, 3].map((n) => (

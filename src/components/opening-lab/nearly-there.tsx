@@ -1,3 +1,4 @@
+import { HomeOverlayBar } from "@/components/opening-lab/home-button";
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { Chess } from "chess.js";
@@ -133,6 +134,7 @@ export function NearlyThere({ pack, plies, flip, caption, percent, onDone }: Pro
       aria-labelledby="nearly-there-title"
       data-nearly-there
     >
+      <HomeOverlayBar />
       <div className="slav-intro-board" data-nearly-board>
         <ChessBoard
           game={game}
