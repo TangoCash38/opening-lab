@@ -88,7 +88,7 @@ type Props = {
   buyAllNonce?: number;
 };
 
-const LEAD_PACK_IDS = ["opening-traps", "caro-kann-black"] as const;
+const LEAD_PACK_IDS = ["italian-white", "opening-traps", "caro-kann-black"] as const;
 
 function PackProgress({ percent }: { percent: number }) {
   const t = useT();
