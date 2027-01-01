@@ -7,12 +7,9 @@ export const PRICE_YEARLY = "£29.99";
 export const PRICE_MONTHLY_NOTE = "a month · cancel anytime";
 export const PRICE_YEARLY_NOTE = "a year · best value";
 
-/** Rest of Caro-Kann for Black. Line 1 stays free. */
+/** Full Caro-Kann for Black unlock (£1.99). */
 export const PRICE_CARO_REST = "£1.99";
-/**
- * Full Opening Traps unlock. Line 1 stays free.
- * Restored to the pre-#285 price (£1.99, previously PRICE_CARO_REST).
- */
+/** Full Opening Traps unlock (£1.99). */
 export const PRICE_OPENING_TRAPS = "£1.99";
 /** Paid drill packs that do not set their own price. Lessons stay PRICE_LESSON_SCOTCH. */
 export const PRICE_PACK = "£1.99";
@@ -20,20 +17,21 @@ export const PRICE_PACK = "£1.99";
 export const PRICE_LESSON_SCOTCH = "£2.99";
 /**
  * One-time Buy all. Unlocks every drill pack available now and any future
- * drill packs. Not Lessons. Not a subscription. Not lifetime access.
- * Matches the 26 September 2026 terms.
+ * drill packs. Lessons not included. One-time purchase, no subscription.
+ * Matches the 1 January 2027 terms.
  */
 export const PRICE_BUY_ALL = "£10.99";
 export const BUY_ALL_NAME = "Buy all packs";
 export const BUY_ALL_STRIPE_DESCRIPTION =
-  "One-time purchase. Unlocks every drill pack available now and any future drill packs. Not Lessons. Not a subscription. Not lifetime access.";
+  "One-time purchase. No subscription. Every drill pack available now, plus any drill packs we add later. Lessons not included.";
 
-export const FREE_PACK_IDS = new Set(["caro-kann-black", "opening-traps"]);
+/** Full free pack: Italian Game for White (all 10 lines free). */
+export const FREE_PACK_IDS = new Set(["italian-white"]);
 
 export function packPrice(pack: Pack): string | null {
+  if (FREE_PACK_IDS.has(pack.id) || pack.isFree) return null;
   if (pack.id === "caro-kann-black") return PRICE_CARO_REST;
   if (pack.id === "opening-traps") return PRICE_OPENING_TRAPS;
-  if (FREE_PACK_IDS.has(pack.id) || pack.isFree) return null;
   if (pack.price) return pack.price;
   return PRICE_PACK;
 }
@@ -47,7 +45,7 @@ export function isPackPremium(pack: Pack): boolean {
 }
 
 export function isPayAsYouGoPack(pack: Pack): boolean {
-  return isPackPremium(pack) || pack.id === "caro-kann-black" || pack.id === "opening-traps";
+  return isPackPremium(pack);
 }
 
 /** Parse a display price like £1 or £1.99 into Stripe pence. */

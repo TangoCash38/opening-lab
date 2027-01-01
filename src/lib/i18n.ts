@@ -217,12 +217,10 @@ const en: Dict = {
   "Pay as you go. Billed by Google Play.": "Pay as you go. Billed by Google Play.",
   "Pay as you go. Not for sale on Google Play yet.":
     "Pay as you go. Not for sale on Google Play yet.",
-  "On sale": "On sale",
   "Buy all · {price}": "Buy all · {price}",
-  "Unlocks every drill pack available now and any future drill packs. Not Lessons.":
-    "Unlocks every drill pack available now and any future drill packs. Not Lessons.",
-  "One-time purchase. Not a subscription. Not lifetime access.":
-    "One-time purchase. Not a subscription. Not lifetime access.",
+  "Every drill pack available now, plus any drill packs we add later. Lessons not included.":
+    "Every drill pack available now, plus any drill packs we add later. Lessons not included.",
+  "One-time purchase. No subscription.": "One-time purchase. No subscription.",
   "Restore purchases": "Restore purchases",
   "Opening Google Play…": "Opening Google Play…",
   "Billed by Google Play. One-time purchase.":
@@ -3008,6 +3006,10 @@ export function useI18n(): I18nContextValue {
     throw new Error("useI18n needs I18nProvider");
   }
   return ctx;
+}
+
+export function useOptionalT(): Translate | null {
+  return useContext(I18nContext)?.t ?? null;
 }
 
 export function useT(): Translate {

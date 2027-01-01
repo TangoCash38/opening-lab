@@ -36,12 +36,16 @@ android {
     compileSdk 36
     namespace "uk.co.openinglab"
 
+    buildFeatures {
+        buildConfig true
+    }
+
     defaultConfig {
         applicationId "uk.co.openinglab"
         minSdk 24
         targetSdk 36
-        versionCode 12
-        versionName "1.0.11"
+        versionCode 13
+        versionName "1.0.12"
 
         resValue "string", "appName", twaManifest.name
         resValue "string", "launcherName", twaManifest.launcherName

@@ -20,7 +20,7 @@
     "path": "./upload-keystore.jks",
     "alias": "upload"
   },
-  "appVersionCode": 12,
+  "appVersionCode": 13,
   "appVersion": "1.0.11",
   "shortcuts": [],
   "generatorApp": "opening-lab-twa",

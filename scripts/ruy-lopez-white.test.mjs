@@ -329,7 +329,7 @@ test("Ruy Lopez for White is the signed ruy-lopez-white pack: rlw1–rlw10 book,
     catalog.indexOf("FREE_SAMPLE_LINE_IDS"),
     catalog.indexOf("export function playableLines"),
   );
-  assert.match(sampleBlock, /"ruy-lopez-white": \["rlw1"\]/);
+  assert.doesNotMatch(sampleBlock, /"ruy-lopez-white": \["[^"]+"\]/);
   assert.doesNotMatch(sampleBlock, /rlw2/);
 
   const playList = skus.slice(

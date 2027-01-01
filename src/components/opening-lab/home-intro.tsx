@@ -3,6 +3,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { PACKS, type Pack } from "@/data/packs";
 import { packPrice } from "@/data/pricing";
 import {
+  FREE_FULL_PACK_ID,
   FREE_SAMPLE_LINE_IDS,
   LIVE_PACK_IDS,
   canPurchaseBuyAll,
@@ -99,21 +100,20 @@ export function LandingHome({
     if (!next.toggled) return;
     toggleSquareMemoryPlayPreview();
   };
-  const openPacks = LIVE_PACK_IDS.map((id) => PACKS.find((pack) => pack.id === id)).filter(
-    (pack): pack is Pack => !!pack && isPackVisible(pack),
-  );
+  const openPacks = [
+    FREE_FULL_PACK_ID,
+    ...LIVE_PACK_IDS.filter((id) => id !== FREE_FULL_PACK_ID),
+  ]
+    .map((id) => PACKS.find((pack) => pack.id === id))
+    .filter((pack): pack is Pack => !!pack && isPackVisible(pack));
   const chips = COMING_SOON_CHIP_IDS.map((id) => PACKS.find((pack) => pack.id === id)).filter(
     (pack): pack is Pack => !!pack && isPackVisible(pack) && isPackComingSoon(pack),
   );
 
   const priceLabel = (pack: Pack): string => {
-    const freeCount = FREE_SAMPLE_LINE_IDS[pack.id]?.length ?? 0;
     const price = packPrice(pack);
-    if (!price) return t("Free");
-    if (freeCount > 0) {
-      return t("1 free line · {price} unlocks the whole pack", { price });
-    }
-    return t("Whole pack · {price} — all {n} lines", {
+    if (!price) return t("Free · all {n} lines", { n: pack.lines.length });
+    return t("Whole pack · {price} · all {n} lines", {
       price,
       n: pack.lines.length,
     });
@@ -244,7 +244,7 @@ export function LandingHome({
               {showBuyAll ? (
                 <section aria-labelledby="landing-buy-all">
                   <h2 id="landing-buy-all" className="sr-only">
-                    {t("On sale")}
+                    {t("Buy all")}
                   </h2>
                   <BuyAllOffer onBuy={onBuyAll} />
                 </section>

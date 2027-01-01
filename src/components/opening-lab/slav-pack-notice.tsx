@@ -1,3 +1,4 @@
+import { HomeOverlayBar } from "@/components/opening-lab/home-button";
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { Chess } from "chess.js";
@@ -115,6 +116,7 @@ export function SlavPackNotice({ step, copy, flip, lineWelcome, onNext, onStart 
       aria-labelledby="slav-intro-title"
       data-slav-notice={step}
     >
+      <HomeOverlayBar />
       <SlavStemBoard plies={copy.setup} flip={flip} />
       <div className="slav-notice-card" data-slav-card>
         <div className="slav-notice-card-body">

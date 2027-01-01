@@ -1,3 +1,4 @@
+import { HomeButton } from "@/components/opening-lab/home-button";
 import { Lock, X } from "lucide-react";
 import { BuyAllOffer } from "./buy-all-offer";
 import { CheckoutLegalLinks } from "./legal-footer";
@@ -42,11 +43,10 @@ export function UnlockModal({
 }: Props) {
   const t = useT();
   const wrap = playApp || isPlayWrap();
-  const caroRest = packName.toLowerCase().includes("caro");
   const trapsRest = packName === "Opening Traps";
   const offerBuyAll = Boolean(onBuyAll) && canPurchaseBuyAll();
   const wholePack = t("{price} unlocks the whole pack", { price });
-  const wholePackLines = t("Whole pack · {price} — all {n} lines", {
+  const wholePackLines = t("Whole pack · {price} · all {n} lines", {
     price,
     n: lineCount,
   });
@@ -77,13 +77,13 @@ export function UnlockModal({
                 {t("Unlock {packName}", { packName })}
               </h2>
               <p className="m-0 mt-1 text-[0.85rem] text-fg-muted" data-whole-pack-price>
-                {caroRest
-                  ? t("1 free line. This unlocks the rest of the pack.")
-                  : wholePackLines}
+                {wholePackLines}
               </p>
             </div>
           </div>
-          <button
+          <div className="flex shrink-0 items-center gap-1">
+            <HomeButton />
+            <button
             type="button"
             onClick={onClose}
             disabled={busy}
@@ -92,6 +92,7 @@ export function UnlockModal({
           >
             <X className="size-4" />
           </button>
+          </div>
         </div>
 
         <div className="space-y-3 px-5 py-5">
@@ -100,7 +101,7 @@ export function UnlockModal({
               <p className="m-0 text-[0.88rem] leading-relaxed text-fg-muted">
                 {playSku
                   ? t("One-time purchase. Billed by Google Play.")
-                  : t("This pack is not on Google Play yet. Free sample lines still train here.")}
+                  : t("This pack is not on Google Play yet. Buy all unlocks every pack, or train the full Italian Game pack for free.")}
               </p>
               {playSku ? (
                 <button

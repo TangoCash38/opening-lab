@@ -221,7 +221,7 @@ test("Sicilian for Black is the signed sicilian-black pack: sib1â€“sib10 book, Â
     catalog.indexOf("FREE_SAMPLE_LINE_IDS"),
     catalog.indexOf("export function playableLines"),
   );
-  assert.match(sampleBlock, /"sicilian-black": \["sib1"\]/);
+  assert.doesNotMatch(sampleBlock, /"sicilian-black": \["[^"]+"\]/);
   assert.doesNotMatch(sampleBlock, /sib2/);
 
   const playList = skus.slice(

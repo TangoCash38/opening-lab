@@ -230,8 +230,8 @@ test("the score card is glass so the marked board stays readable", () => {
   assert.match(css, /\.gmv\[data-gmv-phase="feedback"\] \.gmv-bottom\s*\{[^}]*display:\s*none/);
   assert.match(view, /setScoreOpen\(false\)/);
   assert.match(view, /target\.closest\("button, a"\)/);
-  assert.match(view, />\s*Home\s*</);
-  assert.match(view, /to="\/"/);
+  assert.match(view, /<HomeButton className="gmv-home" data-gmv-home \/>/);
+  assert.match(view, /className="gmv-modal-home"/);
   assert.match(view, /className="gmv-next"/);
   assert.match(css, /\.gmv-home\s*\{[^}]*background:\s*transparent/);
   assert.match(css, /\.gmv-score-actions \.gmv-next\s*\{[^}]*background:\s*rgba\(15,\s*18,\s*22,\s*0\.46\)/);

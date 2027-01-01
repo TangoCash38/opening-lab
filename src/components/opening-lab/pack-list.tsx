@@ -88,7 +88,7 @@ type Props = {
   buyAllNonce?: number;
 };
 
-const LEAD_PACK_IDS = ["opening-traps", "caro-kann-black"] as const;
+const LEAD_PACK_IDS = ["italian-white", "opening-traps", "caro-kann-black"] as const;
 
 function PackProgress({ percent }: { percent: number }) {
   const t = useT();
@@ -232,9 +232,7 @@ function PackCard({
               ) : null}
               {comingSoonClosed ? null : free ? (
                 <span className="rounded-full bg-success-soft px-2 py-0.5 text-[0.65rem] font-semibold text-success">
-                  {(FREE_SAMPLE_LINE_IDS[pack.id]?.length ?? 0) > 0
-                    ? t("1 free line")
-                    : t("Free")}
+                  {t("Free")}
                 </span>
               ) : anyOpen ? (
                 <span className="rounded-full bg-success-soft px-2 py-0.5 text-[0.65rem] font-semibold text-success">
@@ -307,14 +305,10 @@ function PackCard({
               comingSoonClosed
                 ? t("Coming soon")
                 : price
-                  ? (FREE_SAMPLE_LINE_IDS[pack.id]?.length ?? 0) > 0
-                    ? t("1 free line · {price} unlocks the whole pack", {
-                        price,
-                      })
-                    : t("Whole pack · {price} — all {n} lines", {
-                        price,
-                        n: pack.lines.length,
-                      })
+                  ? t("Whole pack · {price} · all {n} lines", {
+                      price,
+                      n: pack.lines.length,
+                    })
                   : isClassicSamplePack(pack)
                     ? t("Free · KIA vs Sicilian")
                     : t("Tap to see {n} {pack} lines", {

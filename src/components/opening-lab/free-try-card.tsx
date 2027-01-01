@@ -1,3 +1,4 @@
+import { HomeButton } from "@/components/opening-lab/home-button";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PRICE_BUY_ALL, PRICE_PACK } from "@/data/pricing";
 import {
@@ -43,7 +44,7 @@ export function FreeTryCard({ onBuyAll, onPickPack, onMoreFree, onTryAgain, onFe
             className="h-16 w-auto shrink-0 object-contain object-bottom"
             draggable={false}
           />
-          <div className="min-w-0 pt-0.5">
+          <div className="min-w-0 flex-1 pt-0.5">
             <h2 id="free-try-title" className="font-display text-[1.05rem] font-bold leading-snug">
               That was Legal’s Mate.
             </h2>
@@ -51,6 +52,7 @@ export function FreeTryCard({ onBuyAll, onPickPack, onMoreFree, onTryAgain, onFe
               Wrong moves get rejected. That’s the gym.
             </p>
           </div>
+          <HomeButton />
         </div>
         <button
           type="button"

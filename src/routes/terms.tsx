@@ -7,7 +7,7 @@ export const Route = createFileRoute("/terms")({
 
 function Terms() {
   return (
-    <LegalPage title="Terms of Use" updated="3 December 2026">
+    <LegalPage title="Terms of Use" updated="1 January 2027">
       <p>
         These terms cover your use of Opening Lab, a strict chess opening
         trainer.
@@ -28,24 +28,20 @@ function Terms() {
 
       <LegalSection title="The catalog">
         <p>
-          Six opening packs are available in the Opening Lab app on Google
-          Play: Scotch Gambit, Opening Traps, Caro-Kann Defence for Black,
-          London System for White, Italian Game for White, and Queen’s Gambit
-          for White. The website may offer additional packs. Some lines are
-          free to try, including the first six traps in Opening Traps and free
-          lines in Caro-Kann Defence for Black. Other packs include a free
-          introduction; buying a pack unlocks the rest of that pack as a
-          one-time purchase at the price shown (£1.99 UK for a pack). Buy all
-          packs for £10.99 (UK) is on sale as a one-time purchase: it unlocks
-          every drill pack available now and any future drill packs we add
-          later. Packs that are not yet available show Coming soon until they
-          relaunch. If you already own a pack, it stays unlocked. Prices
-          include VAT where it applies.
+          Thirteen opening drill packs are live on Opening Lab. The full
+          Italian Game for White pack (all 10 lines), Square Memory, and
+          Position Recall Training are free to play without buying. The other
+          twelve live packs are locked until purchased as a one-time purchase at
+          the price shown (£1.99 UK per pack). Buy all packs for £10.99 (UK) is
+          a one-time purchase: it unlocks every drill pack available
+          now and any future drill packs we add later. Packs that are not yet
+          available show Coming soon until they relaunch. If you already own a
+          pack, it stays unlocked. Prices include VAT where it applies.
         </p>
         <p>
-          When a pack is on sale in the Opening Lab app from Google Play, it
-          is a one-time purchase via Google Play Billing. When a pack is on
-          sale on the website, it is a one-time purchase via Stripe. There is
+          When a pack is offered in the Opening Lab app from Google Play, it
+          is a one-time purchase via Google Play Billing. When a pack is offered
+          on the website, it is a one-time purchase via Stripe. There is
           no Lab+ subscription.
         </p>
         <p>
@@ -54,26 +50,27 @@ function Terms() {
         </p>
       </LegalSection>
 
-      <LegalSection title="Buy all packs">
+      <LegalSection title="Buy all packs" id="buy-all-packs">
         <p>
           Buy all packs for £10.99 (UK) is a one-time purchase (Google Play
           Billing in the Play app, or Stripe on the website). It is not a
-          subscription and not a lifetime licence; we do not sell lifetime
-          access.
+          subscription.
         </p>
         <p>
-          What you get: full access on your account to every drill pack
-          available at the time of purchase, and to any future drill packs we
-          add later, for as long as we keep Opening Lab available to you. It
-          does not include products that are not drill packs (for example
-          Lessons, if offered later).
+          What you get: a personal licence to use, on your account, every
+          drill pack available at the time of purchase, and any future drill
+          packs we add later, for as long as we keep Opening Lab available to
+          you. Lessons and creator learning packs are not included.
         </p>
         <p>
-          We guarantee that access for at least 12 months from the purchase
-          date. We will try to keep the service running after that. If we stop
-          the service or end that access more than 12 months after your Buy
-          all purchase, no further refund is due for that purchase because of
-          the stop or change, except where UK law says otherwise.
+          We will keep that access available for at least 12 months from the
+          purchase date. That is a minimum, not a limit on how long we may
+          keep it available.
+        </p>
+        <p>
+          If we close Opening Lab, or the Google Play app is removed and we
+          cannot restore it, the section If Opening Lab closes below explains
+          the notice we will give and how refunds work.
         </p>
         <p>
           Buy all does not change the 14-day cooling-off rules below. Nothing
@@ -228,14 +225,65 @@ function Terms() {
           stays on your device unless you clear it.
         </p>
         <p>
-          You can use what you buy for as long as we keep Opening Lab available
-          to you. Where we can, we will give you reasonable notice before we
-          close the website or the app. A purchase does not make you the owner
-          of the lines, and we do not have to give you a file to download. If
-          we close the service, your rights as a UK consumer are unchanged. Buy
-          all packs keeps the promise in Buy all packs. Creator learning packs
-          follow the rule in Creator learning packs, including a refund when
-          access ends within 30 days of purchase.
+          A purchase gives you a personal licence to use what you bought for
+          as long as we keep Opening Lab available to you. It does not make
+          you the owner of the lines, and we do not give you a file to
+          download.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="If Opening Lab closes" id="if-opening-lab-closes">
+        <p>
+          We plan to keep Opening Lab running. We may stop offering the website
+          or the Google Play app if we can no longer maintain it, if we decide
+          to retire it or replace it, if Google removes the app and we cannot
+          restore it, or if the law requires it.
+        </p>
+        <p>
+          If we decide to close, we will give you at least 60 days&apos; notice
+          by email to the address on your account, and by a notice in the app
+          and on the website. Where we can, we will keep your paid packs
+          working during that notice period. If the app is removed from Google
+          Play without warning, or we cannot give the full notice because of a
+          legal or security requirement, we will tell you as soon as we
+          reasonably can, and keep access available for the same period if we
+          can.
+        </p>
+        <p>
+          If only the Google Play app is withdrawn and the website remains
+          available, your paid packs will still work on the website when you
+          sign in, at no extra cost. If we provide a replacement service, we
+          will move your unlocks to it at no extra cost. Otherwise, your
+          access ends on the closing date given in our notice. We will stop
+          selling affected packs when we announce the closure.
+        </p>
+        <p>
+          If we close within 12 months of a pack or Buy all purchase, you can
+          ask us for a full refund of what you paid for it. If we close later,
+          we will offer a partial refund or credit where that is fair, taking
+          into account how long you have had access. No refund is due under
+          this section if you keep equivalent access through the website or a
+          replacement service, without affecting your other rights.
+        </p>
+        <p>
+          Our closure notice will explain how to request a refund, or you can
+          email support@openinglab.co.uk. We will refund website purchases
+          through Stripe to the original payment method within 14 days of the
+          closing date or of receiving your request, whichever is later. A
+          full refund ends your access to the refunded purchase.
+        </p>
+        <p>
+          For purchases made through Google Play, refunds are handled through
+          Google Play where Google issues them, and we will help with that.
+          You can contact Google Play or email us. If Google has already
+          refunded a purchase, we will not refund it again.
+        </p>
+        <p>
+          Creator learning packs follow the rule in Creator learning packs,
+          including a refund when access ends within 30 days of purchase.
+          Nothing in this section takes away your rights as a UK consumer,
+          including your rights if digital content is not of satisfactory
+          quality, not fit for purpose, or not as described.
         </p>
       </LegalSection>
 

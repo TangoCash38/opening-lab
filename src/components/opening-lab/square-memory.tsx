@@ -1,5 +1,5 @@
+import { HomeButton } from "@/components/opening-lab/home-button";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Link } from "@tanstack/react-router";
 import { Volume2, VolumeX } from "lucide-react";
 import { ChessPiece, pieceName } from "./chess-pieces";
 import {
@@ -340,9 +340,7 @@ export function SquareMemory() {
   return (
     <main className="sqmem" data-square-memory data-phase={snap.phase}>
       <header className="sqmem-bar">
-        <Link to="/" className="sqmem-home" data-square-memory-home>
-          Home
-        </Link>
+        <HomeButton className="sqmem-home" data-square-memory-home />
         {snap.phase === "title" ? <h1 className="sqmem-title">Square Memory</h1> : null}
         {revealing ? (
           <p className="sqmem-opening" data-square-memory-opening>

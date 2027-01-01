@@ -185,6 +185,16 @@ public class PlayBilling implements PurchasesUpdatedListener {
 
         /** In-App Review. Google may ignore the request. No pre-question. */
         @JavascriptInterface
+        public int getVersionCode() {
+            return BuildConfig.VERSION_CODE;
+        }
+
+        @JavascriptInterface
+        public String getVersionName() {
+            return BuildConfig.VERSION_NAME;
+        }
+
+        @JavascriptInterface
         public void requestReview() {
             activity.runOnUiThread(() -> {
                 final ReviewManager manager = ReviewManagerFactory.create(activity);

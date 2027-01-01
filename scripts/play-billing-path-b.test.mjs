@@ -12,15 +12,15 @@ function src(rel) {
   return readFileSync(join(root, rel), "utf8");
 }
 
-test("Android wrap is Billing 9.1.0 + versionCode 12 / 1.0.11 INAPP Path B", () => {
+test("Android wrap is Billing 9.1.0 + versionCode 13 / 1.0.12 INAPP Path B", () => {
   const gradle = src("android/app/build.gradle");
   const manifest = src("android/twa-manifest.json");
   const billing = src("android/app/src/main/java/uk/co/openinglab/PlayBilling.java");
   const androidManifest = src("android/app/src/main/AndroidManifest.xml");
 
   assert.match(gradle, /com\.android\.billingclient:billing:9\.1\.0/);
-  assert.match(gradle, /versionCode 12/);
-  assert.match(gradle, /versionName "1\.0\.11"/);
+  assert.match(gradle, /versionCode 13/);
+  assert.match(gradle, /versionName "1\.0\.12"/);
   assert.match(gradle, /com\.google\.android\.play:review:2\.0\.2/);
   assert.match(manifest, /"appVersionCode": 12/);
   assert.match(manifest, /"appVersion": "1\.0\.11"/);

@@ -48,9 +48,9 @@ export const LINE_EXPLAINS: Readonly<Record<string, string>> = {
   "nimzo-larsen-white:nl2":
     "Line 1 met ...e5 and closed the centre with d5. This time Black played ...d5 and ...c5, and you have a quiet setup with bishops on b2 and d3. The position is about equal, and it is your move. Next, develop the knight from b1, and choose c4 or e4 only when that knight can help.",
   "italian-white:it1":
-    "Both kings are castled in a quiet Italian. Black's knight has come to g6, your rook is on e1, and the other knight sits on d2. Next, prepare a pawn to d4 only when those pieces can support it. There is no need to force the centre open on the next move.",
+    "Both kings are safely castled in the quiet Italian. Your rook sits on e1 and your knight on d2, ready to support the centre. Next, prepare d4 only when your pieces are coordinated. There is no rush to open the board early.",
   "italian-white:it2":
-    "This is the Two Knights, not the quiet bishop-to-c5 Italian. You are a pawn up, and Black's pawn on e4 and the bishop on d6 give real activity. Your knight is on e5, and that bishop looks straight at it. Next, play a pawn to d4. Do not grab on f7 in this book position.",
+    "This is the sharp Two Knights main line, not the quiet Italian. It is a tricky position: you are a pawn up, but Black's e4 pawn and d6 bishop bring real activity. Next, strike back with d4 and castle. Leave f7 alone here.",
   "ruy-lopez-white:rlw1":
     "From f1 the knight usually goes to g3. Going to e3 lets Black take on d4 and then grab the e4-pawn.",
   "ruy-lopez-white:rlw2":

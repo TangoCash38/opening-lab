@@ -207,7 +207,8 @@ test("opening HTML includes the opening, the moves, the lines, access, and a tra
   assert.match(html, /<h1>Scotch Gambit<\/h1>/);
   assert.match(html, /data-opening-moves[^>]*>1\.e4 e5 2\.Nf3 Nc6 3\.d4/);
   assert.match(html, /10 lines/);
-  assert.match(html, /The first line is free to try\. The pack is £1\.99\./);
+  assert.match(html, /The pack is £1\.99\./);
+  assert.doesNotMatch(html, /first line is free/i);
   assert.match(html, /href="\/\?pack=scotch"/);
   assert.match(html, />Train this opening</);
   assert.match(html, /What you learn|Practice the book moves with a hint/);
