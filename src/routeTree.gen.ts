@@ -15,6 +15,7 @@ import { Route as DeleteAccountRouteImport } from './routes/delete-account'
 import { Route as GrandmasterVisionRouteImport } from './routes/grandmaster-vision'
 import { Route as LessonsRouteImport } from './routes/lessons'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as OpeningsRouteImport } from './routes/openings'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SquareMemoryRouteImport } from './routes/square-memory'
@@ -36,6 +37,7 @@ import { Route as CreatorPacksEditorRouteImport } from './routes/creator-packs_.
 import { Route as CreatorPacksHelpRouteImport } from './routes/creator-packs_.help'
 import { Route as CreatorPacksRatingsRouteImport } from './routes/creator-packs_.ratings'
 import { Route as LessonsCourseIdRouteImport } from './routes/lessons_.$courseId'
+import { Route as OpeningsSlugRouteImport } from './routes/openings_.$slug'
 import { Route as ApiAccountDeleteRouteImport } from './routes/api/account.delete'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiCheckoutSessionRouteImport } from './routes/api/checkout.session'
@@ -86,6 +88,11 @@ const LessonsRoute = LessonsRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpeningsRoute = OpeningsRouteImport.update({
+  id: '/openings',
+  path: '/openings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -191,6 +198,11 @@ const CreatorPacksRatingsRoute = CreatorPacksRatingsRouteImport.update({
 const LessonsCourseIdRoute = LessonsCourseIdRouteImport.update({
   id: '/lessons_/$courseId',
   path: '/lessons/$courseId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpeningsSlugRoute = OpeningsSlugRouteImport.update({
+  id: '/openings_/$slug',
+  path: '/openings/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAccountDeleteRoute = ApiAccountDeleteRouteImport.update({
@@ -311,6 +323,7 @@ export interface FileRoutesByFullPath {
   '/grandmaster-vision': typeof GrandmasterVisionRoute
   '/lessons': typeof LessonsRoute
   '/login': typeof LoginRoute
+  '/openings': typeof OpeningsRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/square-memory': typeof SquareMemoryRoute
@@ -332,6 +345,7 @@ export interface FileRoutesByFullPath {
   '/creator-packs/help': typeof CreatorPacksHelpRoute
   '/creator-packs/ratings': typeof CreatorPacksRatingsRoute
   '/lessons/$courseId': typeof LessonsCourseIdRouteWithChildren
+  '/openings/$slug': typeof OpeningsSlugRoute
   '/api/account/delete': typeof ApiAccountDeleteRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/checkout/session': typeof ApiCheckoutSessionRoute
@@ -361,6 +375,7 @@ export interface FileRoutesByTo {
   '/grandmaster-vision': typeof GrandmasterVisionRoute
   '/lessons': typeof LessonsRoute
   '/login': typeof LoginRoute
+  '/openings': typeof OpeningsRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/square-memory': typeof SquareMemoryRoute
@@ -381,6 +396,7 @@ export interface FileRoutesByTo {
   '/creator-packs/editor': typeof CreatorPacksEditorRoute
   '/creator-packs/help': typeof CreatorPacksHelpRoute
   '/creator-packs/ratings': typeof CreatorPacksRatingsRoute
+  '/openings/$slug': typeof OpeningsSlugRoute
   '/api/account/delete': typeof ApiAccountDeleteRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/checkout/session': typeof ApiCheckoutSessionRoute
@@ -411,6 +427,7 @@ export interface FileRoutesById {
   '/grandmaster-vision': typeof GrandmasterVisionRoute
   '/lessons': typeof LessonsRoute
   '/login': typeof LoginRoute
+  '/openings': typeof OpeningsRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/square-memory': typeof SquareMemoryRoute
@@ -432,6 +449,7 @@ export interface FileRoutesById {
   '/creator-packs_/help': typeof CreatorPacksHelpRoute
   '/creator-packs_/ratings': typeof CreatorPacksRatingsRoute
   '/lessons_/$courseId': typeof LessonsCourseIdRouteWithChildren
+  '/openings_/$slug': typeof OpeningsSlugRoute
   '/api/account/delete': typeof ApiAccountDeleteRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/checkout/session': typeof ApiCheckoutSessionRoute
@@ -463,6 +481,7 @@ export interface FileRouteTypes {
     | '/grandmaster-vision'
     | '/lessons'
     | '/login'
+    | '/openings'
     | '/privacy'
     | '/reset-password'
     | '/square-memory'
@@ -484,6 +503,7 @@ export interface FileRouteTypes {
     | '/creator-packs/help'
     | '/creator-packs/ratings'
     | '/lessons/$courseId'
+    | '/openings/$slug'
     | '/api/account/delete'
     | '/api/auth/$'
     | '/api/checkout/session'
@@ -513,6 +533,7 @@ export interface FileRouteTypes {
     | '/grandmaster-vision'
     | '/lessons'
     | '/login'
+    | '/openings'
     | '/privacy'
     | '/reset-password'
     | '/square-memory'
@@ -533,6 +554,7 @@ export interface FileRouteTypes {
     | '/creator-packs/editor'
     | '/creator-packs/help'
     | '/creator-packs/ratings'
+    | '/openings/$slug'
     | '/api/account/delete'
     | '/api/auth/$'
     | '/api/checkout/session'
@@ -562,6 +584,7 @@ export interface FileRouteTypes {
     | '/grandmaster-vision'
     | '/lessons'
     | '/login'
+    | '/openings'
     | '/privacy'
     | '/reset-password'
     | '/square-memory'
@@ -583,6 +606,7 @@ export interface FileRouteTypes {
     | '/creator-packs_/help'
     | '/creator-packs_/ratings'
     | '/lessons_/$courseId'
+    | '/openings_/$slug'
     | '/api/account/delete'
     | '/api/auth/$'
     | '/api/checkout/session'
@@ -613,6 +637,7 @@ export interface RootRouteChildren {
   GrandmasterVisionRoute: typeof GrandmasterVisionRoute
   LessonsRoute: typeof LessonsRoute
   LoginRoute: typeof LoginRoute
+  OpeningsRoute: typeof OpeningsRoute
   PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SquareMemoryRoute: typeof SquareMemoryRoute
@@ -634,6 +659,7 @@ export interface RootRouteChildren {
   CreatorPacksHelpRoute: typeof CreatorPacksHelpRoute
   CreatorPacksRatingsRoute: typeof CreatorPacksRatingsRoute
   LessonsCourseIdRoute: typeof LessonsCourseIdRouteWithChildren
+  OpeningsSlugRoute: typeof OpeningsSlugRoute
   ApiAccountDeleteRoute: typeof ApiAccountDeleteRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiCreatorPacksAdminRoute: typeof ApiCreatorPacksAdminRoute
@@ -693,6 +719,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/openings': {
+      id: '/openings'
+      path: '/openings'
+      fullPath: '/openings'
+      preLoaderRoute: typeof OpeningsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -840,6 +873,13 @@ declare module '@tanstack/react-router' {
       path: '/lessons/$courseId'
       fullPath: '/lessons/$courseId'
       preLoaderRoute: typeof LessonsCourseIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/openings_/$slug': {
+      id: '/openings_/$slug'
+      path: '/openings/$slug'
+      fullPath: '/openings/$slug'
+      preLoaderRoute: typeof OpeningsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/account/delete': {
@@ -1065,6 +1105,7 @@ const rootRouteChildren: RootRouteChildren = {
   GrandmasterVisionRoute: GrandmasterVisionRoute,
   LessonsRoute: LessonsRoute,
   LoginRoute: LoginRoute,
+  OpeningsRoute: OpeningsRoute,
   PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SquareMemoryRoute: SquareMemoryRoute,
@@ -1086,6 +1127,7 @@ const rootRouteChildren: RootRouteChildren = {
   CreatorPacksHelpRoute: CreatorPacksHelpRoute,
   CreatorPacksRatingsRoute: CreatorPacksRatingsRoute,
   LessonsCourseIdRoute: LessonsCourseIdRouteWithChildren,
+  OpeningsSlugRoute: OpeningsSlugRoute,
   ApiAccountDeleteRoute: ApiAccountDeleteRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiCreatorPacksAdminRoute: ApiCreatorPacksAdminRoute,

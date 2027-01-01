@@ -130,6 +130,9 @@ export function LandingHome({
         </div>
         <nav className="landing-nav" aria-label={t("Site")}>
           <span className="landing-nav-links">
+            <Link to="/openings" className="landing-nav-link" data-landing-openings>
+              Openings
+            </Link>
             <button
               type="button"
               className="landing-nav-link"
@@ -304,6 +307,11 @@ export function LandingHome({
         </section>
 
         <p className="landing-footer">{t("Study first. Then test yourself from memory")}</p>
+        <p className="landing-footer">
+          <Link to="/openings" data-footer-openings>
+            Openings
+          </Link>
+        </p>
       </div>
     </section>
   );
