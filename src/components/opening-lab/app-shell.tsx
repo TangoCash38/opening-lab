@@ -292,8 +292,8 @@ function OpeningLabInner() {
   };
 
   const scotchLine1 = useMemo(() => {
-    const pack = PACKS.find((p) => p.id === "scotch");
-    const line = pack?.lines.find((l) => l.id === "s1") ?? pack?.lines[0];
+    const pack = PACKS.find((p) => p.id === "italian-white");
+    const line = pack?.lines.find((l) => l.id === "it1") ?? pack?.lines[0];
     if (!pack || !line || !isPackVisible(pack)) return null;
     return { pack, line };
   }, []);
@@ -469,6 +469,7 @@ function OpeningLabInner() {
             onFreeTryPickPack={goOpenNow}
             onFreeTryMoreFree={() => goPacks()}
             onFreeTryFeedback={openFeedbackFromFreeTry}
+            onOpenPack={(packId) => goPacks(packId)}
           />
         )}
       </main>

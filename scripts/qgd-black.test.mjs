@@ -99,7 +99,7 @@ test("Queen's Gambit Declined is the signed qgd-black pack: 10 book lines, £1.9
     catalog.indexOf("FREE_SAMPLE_LINE_IDS"),
     catalog.indexOf("export function playableLines"),
   );
-  assert.match(sampleBlock, /"qgd-black": \["qgdb1"\]/);
+  assert.doesNotMatch(sampleBlock, /"qgd-black": \["[^"]+"\]/);
   assert.doesNotMatch(sampleBlock, /qgdb2/);
 
   const playList = skus.slice(

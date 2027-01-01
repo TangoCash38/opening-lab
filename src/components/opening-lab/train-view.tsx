@@ -40,6 +40,7 @@ import { packStudyIntro } from "@/lib/pack-study-intro";
 import { SlavPackNotice } from "./slav-pack-notice";
 import { LineResultModal } from "./line-result-modal";
 import { NearlyThere } from "./nearly-there";
+import { ItalianMasteryModal } from "./italian-mastery-modal";
 import { CoachPackReading, ScotchCoachReading } from "./scotch-coach-intro";
 import { beginClassicRunNarration, ClassicRunTheGame } from "./classic-run-the-game";
 import { FreeTryCard, FreeTryVoice } from "./free-try-card";
@@ -93,6 +94,7 @@ type Props = {
   onFreeTryPickPack?: () => void;
   onFreeTryMoreFree?: () => void;
   onFreeTryFeedback?: () => void;
+  onOpenPack?: (packId: string) => void;
 };
 
 type ResultNextAction = "practiceNext" | "testYourself" | "learn";
@@ -269,7 +271,7 @@ function lastMoveSquares(g: Chess): { from: Square; to: Square } | null {
   return { from: m.from as Square, to: m.to as Square };
 }
 
-export function TrainView({ pack, line, onBack, initialMode = "learn", onModeChange, onLineComplete, onLearnDone, onPracticeFail, onTestPly, onTrainNext, hasNextDue, onPracticeNext, gym = false, testLocked = false, parkRunTheGame = false, autoRunTheGame = false, startNow = false, plyLimit, startPly = 0, embedded = false, frameCoords = false, freeTry = false, onFreeTryBuyAll, onFreeTryPickPack, onFreeTryMoreFree, onFreeTryFeedback }: Props) {
+export function TrainView({ pack, line, onBack, initialMode = "learn", onModeChange, onLineComplete, onLearnDone, onPracticeFail, onTestPly, onTrainNext, hasNextDue, onPracticeNext, gym = false, testLocked = false, parkRunTheGame = false, autoRunTheGame = false, startNow = false, plyLimit, startPly = 0, embedded = false, frameCoords = false, freeTry = false, onFreeTryBuyAll, onFreeTryPickPack, onFreeTryMoreFree, onFreeTryFeedback, onOpenPack }: Props) {
   const { t, lang } = useI18n();
   const { state, subscribed } = useUnlocks();
   const purchased = state.packs;
@@ -321,6 +323,7 @@ export function TrainView({ pack, line, onBack, initialMode = "learn", onModeCha
   const [busy, setBusy] = useState(false);
   const [nudgeTest, setNudgeTest] = useState(false);
   const [celebratePiece, setCelebratePiece] = useState<string | null>(null);
+  const [showItalianMastery, setShowItalianMastery] = useState(false);
   const [mateBlast, setMateBlast] = useState<{ code: string; sq: Square } | null>(null);
   /** Line-complete sheet waits until the burst finishes so celebration is visible. */
   const pendingEndCardRef = useRef<{
@@ -494,6 +497,7 @@ export function TrainView({ pack, line, onBack, initialMode = "learn", onModeCha
       practiceMissedRef.current = false;
       pendingEndCardRef.current = null;
       setCelebratePiece(null);
+    setShowItalianMastery(false);
       setMateBlast(null);
       setSession((s) => s + 1);
     },
@@ -758,6 +762,17 @@ export function TrainView({ pack, line, onBack, initialMode = "learn", onModeCha
         cls: "done",
       });
       soundWin();
+      if (!completedRef.current) {
+        completedRef.current = true;
+        onLineComplete?.();
+      }
+      const isLastItalianLine =
+        pack.id === "italian-white" &&
+        line.id === pack.lines[pack.lines.length - 1]?.id;
+      if (isLastItalianLine) {
+        setShowItalianMastery(true);
+        return;
+      }
       showLineFinish(
         endResultCard(
           line,
@@ -771,10 +786,6 @@ export function TrainView({ pack, line, onBack, initialMode = "learn", onModeCha
         pending.nextGame,
         true,
       );
-      if (!completedRef.current) {
-        completedRef.current = true;
-        onLineComplete?.();
-      }
       return;
     }
 
@@ -1517,7 +1528,22 @@ export function TrainView({ pack, line, onBack, initialMode = "learn", onModeCha
               interactive={!busy && !slide && !viewingHistory && (!coachLesson || coachStarted || mode === "practice")}
             />
             )}
-            {celebratePiece ? (
+            {showItalianMastery ? (
+        <ItalianMasteryModal
+          pack={pack}
+          onDone={() => {
+            setShowItalianMastery(false);
+            onBack();
+          }}
+          onOpenCaro={() => {
+            setShowItalianMastery(false);
+            if (onOpenPack) onOpenPack("caro-kann-black");
+            else onBack();
+          }}
+        />
+      ) : null}
+
+      {celebratePiece ? (
               <LineCompleteBurst
                 pieceCode={celebratePiece}
                 onFinished={stopCelebrate}

@@ -558,8 +558,8 @@ export function HomeHero({
           <div className="home-hero-board-col">
             <div className={`home-sample-meta px-4 pb-2 pt-3.5${frame ? " hidden" : ""}`}>
               {hasFreeSample ? (
-                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-fg-subtle">
-                  {t("Free sample")}
+                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-success">
+                  {t("Free · all {n} lines", { n: pack.lines.length })}
                 </p>
               ) : null}
               {price && !subscribed && !purchased.includes(pack.id) && !comingSoonClosed ? (

@@ -32,7 +32,7 @@ export function Onboarding({ onStartScotch, onSkip }: Props) {
             onClick={onStartScotch}
             className="mt-5 min-h-12 w-full rounded-2xl bg-accent px-4 py-3.5 text-[0.95rem] font-bold text-accent-fg active:scale-[0.99]"
           >
-            Start Scotch Line 1
+            Start Italian Line 1
           </button>
           <button
             type="button"

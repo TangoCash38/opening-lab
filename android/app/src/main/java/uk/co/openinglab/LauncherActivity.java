@@ -32,7 +32,7 @@ public class LauncherActivity extends Activity {
     static final String HOST = "www.openinglab.co.uk";
     static final String APEX = "openinglab.co.uk";
     static final String SITE = "https://www.openinglab.co.uk/";
-    static final String PLAY_UA = " OpeningLabPlay/1.0";
+    static final String PLAY_UA = " OpeningLabPlay/" + BuildConfig.VERSION_NAME + "+" + BuildConfig.VERSION_CODE;
     static final int CREAM = 0xFFF4EFE6;
 
     /** Splash is only for the first process cold start. */

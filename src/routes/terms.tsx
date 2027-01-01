@@ -28,19 +28,15 @@ function Terms() {
 
       <LegalSection title="The catalog">
         <p>
-          Six opening packs are available in the Opening Lab app on Google
-          Play: Scotch Gambit, Opening Traps, Caro-Kann Defence for Black,
-          London System for White, Italian Game for White, and Queen’s Gambit
-          for White. The website may offer additional packs. Some lines are
-          free to try, including the first six traps in Opening Traps and free
-          lines in Caro-Kann Defence for Black. Other packs include a free
-          introduction; buying a pack unlocks the rest of that pack as a
-          one-time purchase at the price shown (£1.99 UK for a pack). Buy all
-          packs for £10.99 (UK) is on sale as a one-time purchase: it unlocks
-          every drill pack available now and any future drill packs we add
-          later. Packs that are not yet available show Coming soon until they
-          relaunch. If you already own a pack, it stays unlocked. Prices
-          include VAT where it applies.
+          Thirteen opening drill packs are live on Opening Lab. The full
+          Italian Game for White pack (all 10 lines), Square Memory, and
+          Position Recall Training are free to play without buying. The other
+          twelve live packs are locked until purchased as a one-time purchase at
+          the price shown (£1.99 UK per pack). Buy all packs for £10.99 (UK) is
+          on sale as a one-time purchase: it unlocks every drill pack available
+          now and any future drill packs we add later. Packs that are not yet
+          available show Coming soon until they relaunch. If you already own a
+          pack, it stays unlocked. Prices include VAT where it applies.
         </p>
         <p>
           When a pack is on sale in the Opening Lab app from Google Play, it
