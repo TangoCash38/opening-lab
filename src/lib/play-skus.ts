@@ -33,11 +33,82 @@ export const PLAY_CURRENT_APP_LIVE_SALE_PACK_IDS = [
   "opening-traps",
   "caro-kann-black",
   "london",
-  "italian-white",
   "qg-white",
 ] as const;
 
-export function currentPlayAppSellsPack(packId: string): boolean {
+/**
+ * Packs that Play app 1.0.11+ (versionCode 12+) can sell singly.
+ * Italian Game for White is now free and is never offered for sale, though
+ * pack_italian_white stays in PLAY_PATH_B_PACK_IDS so past buyers restore cleanly.
+ */
+export const PLAY_1011_LIVE_SALE_PACK_IDS = [
+  "scotch",
+  "opening-traps",
+  "caro-kann-black",
+  "london",
+  "qg-white",
+  "french-black",
+  "ruy-lopez-white",
+  "sicilian-black",
+  "qgd-black",
+  "slav-defence",
+  "nimzo-indian-black",
+  "kings-indian-black",
+] as const;
+
+/**
+ * Version-aware Play single-pack sale check.
+ * - Play app versionCode >= 12 (1.0.11+): all 12 locked packs can be bought singly.
+ * - Play app 1.0.10 (unknown / < 12): keeps the 5 paid singles from the original 6.
+ * - Italian Game for White is free and never sold.
+ */
+function readCurrentPlayVersionCode(): number | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const bridge = (
+      window as Window & {
+        OpeningLabPlay?: { getVersionCode?: () => number };
+      }
+    ).OpeningLabPlay;
+    const fromBridge = bridge?.getVersionCode?.();
+    if (typeof fromBridge === "number" && Number.isInteger(fromBridge) && fromBridge > 0) {
+      return fromBridge;
+    }
+  } catch {
+    /* ignore */
+  }
+  const ua = window.navigator?.userAgent ?? "";
+  const plusMatch = ua.match(/OpeningLabPlay\/[0-9]+\.[0-9]+(?:\.[0-9]+)?\+([0-9]+)/);
+  if (plusMatch) {
+    const code = Number(plusMatch[1]);
+    return Number.isInteger(code) && code > 0 ? code : null;
+  }
+  const codeMatch = ua.match(/OpeningLabPlayCode\/([0-9]+)/);
+  if (codeMatch) {
+    const code = Number(codeMatch[1]);
+    return Number.isInteger(code) && code > 0 ? code : null;
+  }
+  const semverMatch = ua.match(/OpeningLabPlay\/([0-9]+)\.([0-9]+)\.([0-9]+)/);
+  if (semverMatch) {
+    const major = Number(semverMatch[1]);
+    const minor = Number(semverMatch[2]);
+    const patch = Number(semverMatch[3]);
+    if (major > 1 || (major === 1 && minor > 0) || (major === 1 && minor === 0 && patch >= 11)) {
+      return 12;
+    }
+  }
+  return null;
+}
+
+export function currentPlayAppSellsPack(
+  packId: string,
+  versionCode?: number | null,
+): boolean {
+  if (packId === "italian-white") return false;
+  const vc = versionCode !== undefined ? versionCode : readCurrentPlayVersionCode();
+  if (vc !== null && vc >= 12) {
+    return (PLAY_1011_LIVE_SALE_PACK_IDS as readonly string[]).includes(packId);
+  }
   return (PLAY_CURRENT_APP_LIVE_SALE_PACK_IDS as readonly string[]).includes(packId);
 }
 

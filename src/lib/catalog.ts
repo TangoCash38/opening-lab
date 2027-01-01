@@ -48,10 +48,19 @@ export const COMING_SOON_PACK_IDS: readonly VisiblePackId[] = VISIBLE_PACK_IDS.f
   (id) => isPackComingSoon(id),
 );
 
+/** The one full free drill pack (all 10 lines unlocked for everyone). */
+export const FREE_FULL_PACK_ID = "italian-white";
+
+export function isFullFreePack(pack: Pick<Pack, "id"> | string): boolean {
+  const id = typeof pack === "string" ? pack : pack.id;
+  return id === FREE_FULL_PACK_ID;
+}
+
 /** New purchases only. Existing unlocks are not touched. */
 export function canPurchasePack(packId: string): boolean {
-  // Free Classic sample. Not for sale on the website or in Play.
+  // Free Classic sample and the free Italian Game pack are never sold.
   if (isWebsiteClassicSample(packId)) return false;
+  if (isFullFreePack(packId)) return false;
   return !isPackComingSoon(packId);
 }
 
@@ -100,44 +109,7 @@ export function visiblePacks<T extends Pick<Pack, "id">>(packs: readonly T[]): T
  * sample and Scotch Lessons are not in this list.
  */
 export const FREE_SAMPLE_LINE_IDS: Readonly<Record<string, readonly string[]>> = {
-  "caro-kann-black": ["ckb1"],
-  "qgd-black": ["qgdb1"],
-  "slav-defence": ["sd1"],
-  "london-black": ["alb1"],
-  "d4-sidelines-black": ["d4s1"],
-  "anti-sicilian-black": ["as1"],
-  "nimzo-larsen-white": ["nl1"],
-  "italian-white": ["it1"],
-  "french-white": ["fr1"],
-  "alapin-white": ["al1"],
-  "english-black": ["en1"],
-  "kg-black": ["kg1"],
-  "scandinavian-white": ["sc1"],
-  "pirc-150-white": ["pm1"],
-  "dutch-fianchetto-white": ["du1"],
-  "caro-advance-panov-white": ["ckw1"],
-  "evans-black": ["evb1"],
-  "englund-white": ["eg1"],
-  "budapest-white": ["bp1"],
-  "bdg-black": ["bdg1"],
-  "qg-white": ["qg1"],
-  "opening-traps": ["ot1"],
-  "scotch": ["sg1"],
-  "london": ["lon1"],
-  "english-white": ["engw1"],
-  "catalan-white": ["catw1"],
-  "nimzo-indian-black": ["nib1"],
-  "grunfeld-black": ["gfb1"],
-  "petroff-black": ["peb1"],
-  "berlin-black": ["berb1"],
-  "kings-indian-black": ["kidb1"],
-  "old-indian-black": ["oib1"],
-  "stafford-black": ["stb1"],
-  "ponziani-white": ["pw1"],
-  "alekhine-black": ["ab1"],
-  "french-black": ["frb1"],
-  "ruy-lopez-white": ["rlw1"],
-  "sicilian-black": ["sib1"],
+  "italian-white": ["it1", "it2", "it3", "it4", "it5", "it6", "it7", "it8", "it9", "it10"],
 };
 
 /**

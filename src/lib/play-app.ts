@@ -215,3 +215,58 @@ export function nextSquareMemoryPreviewTaps(
   if (taps.length >= SQUARE_MEMORY_PREVIEW_TAPS) return { taps: [], toggled: true };
   return { taps, toggled: false };
 }
+
+/**
+ * Parse Android Play app versionCode from User-Agent.
+ * Native 1.0.12+ (versionCode 13+) sends `OpeningLabPlay/1.0.12+13`.
+ * Legacy 1.0.10 / 1.0.11 send `OpeningLabPlay/1.0` (returns null).
+ */
+export function parsePlayAppVersionCode(ua: string): number | null {
+  if (typeof ua !== "string" || !ua.includes(PLAY_UA_TOKEN)) return null;
+  const plusMatch = ua.match(/OpeningLabPlay\/[0-9]+\.[0-9]+(?:\.[0-9]+)?\+([0-9]+)/);
+  if (plusMatch) {
+    const code = Number(plusMatch[1]);
+    return Number.isInteger(code) && code > 0 ? code : null;
+  }
+  const codeMatch = ua.match(/OpeningLabPlayCode\/([0-9]+)/);
+  if (codeMatch) {
+    const code = Number(codeMatch[1]);
+    return Number.isInteger(code) && code > 0 ? code : null;
+  }
+  const semverMatch = ua.match(/OpeningLabPlay\/([0-9]+)\.([0-9]+)\.([0-9]+)/);
+  if (semverMatch) {
+    const major = Number(semverMatch[1]);
+    const minor = Number(semverMatch[2]);
+    const patch = Number(semverMatch[3]);
+    if (major > 1 || (major === 1 && minor > 0) || (major === 1 && minor === 0 && patch >= 11)) {
+      return 12;
+    }
+  }
+  return null;
+}
+
+type PlayVersionWindow = Window & {
+  OpeningLabPlay?: {
+    getVersionCode?: () => number;
+    getVersionName?: () => string;
+  };
+};
+
+/**
+ * Current Play app versionCode, or null for website / legacy 1.0.10 wrap.
+ * Checks native JS bridge `OpeningLabPlay.getVersionCode()` first, then UA.
+ */
+export function getPlayAppVersionCode(
+  win: PlayVersionWindow | undefined = typeof window === "undefined" ? undefined : (window as PlayVersionWindow),
+): number | null {
+  if (!win) return null;
+  try {
+    const fromBridge = win.OpeningLabPlay?.getVersionCode?.();
+    if (typeof fromBridge === "number" && Number.isInteger(fromBridge) && fromBridge > 0) {
+      return fromBridge;
+    }
+  } catch {
+    /* ignore bridge errors */
+  }
+  return parsePlayAppVersionCode(win.navigator?.userAgent ?? "");
+}

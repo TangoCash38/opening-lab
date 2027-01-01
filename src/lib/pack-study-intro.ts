@@ -106,7 +106,7 @@ function studyHowTo(side: "w" | "b" | "mixed", line1Free: boolean): readonly str
     you,
     "Practice shows a green hint.",
     "Test has no hints.",
-    line1Free ? "Line 1 is free." : "Unlock the pack to play the lines.",
+    line1Free ? "All 10 lines are free." : "Unlock the pack to play all 10 lines.",
   ];
 }
 

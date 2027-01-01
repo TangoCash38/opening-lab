@@ -133,7 +133,7 @@ test("isLineUnlocked(nimzo) is locked until Stripe purchase", async (t) => {
 });
 
 test("opening-traps free sample is line 1 at £1.99", () => {
-  assert.match(catalog, /"opening-traps": \["ot1"\]/);
+  assert.doesNotMatch(catalog, /"opening-traps": \["ot1"\]/);
   assert.doesNotMatch(catalog, /"opening-traps": \["ot1", "ot2"/);
   assert.match(pricing, /PRICE_OPENING_TRAPS = "£1\.99"/);
   assert.match(pricing, /isPayAsYouGoPack[\s\S]*opening-traps/);
@@ -200,7 +200,7 @@ test("Buy all packs is £10.99 one-time checkout kind", () => {
   assert.match(catalogSrc, /BUY_ALL_FOR_SALE = true/);
   assert.match(
     terms,
-    /Buy all\s+packs for £10\.99 \(UK\) is on sale as a one-time purchase: it unlocks\s+every drill pack available now and any future drill packs we add\s+later\./,
+    /Buy all packs for £10\.99 \(UK\) is on sale as a one-time purchase: it unlocks\s+every drill pack available now and any future drill packs we add\s+later\./,
   );
   assert.match(
     terms,

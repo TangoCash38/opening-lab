@@ -107,13 +107,9 @@ export function LandingHome({
   );
 
   const priceLabel = (pack: Pack): string => {
-    const freeCount = FREE_SAMPLE_LINE_IDS[pack.id]?.length ?? 0;
     const price = packPrice(pack);
-    if (!price) return t("Free");
-    if (freeCount > 0) {
-      return t("1 free line · {price} unlocks the whole pack", { price });
-    }
-    return t("Whole pack · {price} — all {n} lines", {
+    if (!price) return t("Free · all {n} lines", { n: pack.lines.length });
+    return t("Whole pack · {price} · all {n} lines", {
       price,
       n: pack.lines.length,
     });

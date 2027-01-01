@@ -174,26 +174,26 @@
     ]
   },
   "it8": {
-    "intro": "Two Knights with a pawn on b5: the bishop drops back to f1, the queen takes the pawn, and White takes on b5 once the queen has moved.",
+    "intro": "The Blackburne Shilling trap: Black offers the e5 pawn with 3...Nd4, hoping for a cheap queen fork. You simply take the knight, castle, and punish 5...Bc5 with a tactical strike on f7.",
     "notes": [
-      "e4 opens the game and frees the light-squared bishop, so that bishop can take up the diagonal in front of the black king.",
+      "e4 opens the game and frees the light-squared bishop.",
       "e5 meets White in the centre and frees the dark-squared bishop.",
       "Nf3 develops the king's knight and attacks the pawn on e5.",
       "Nc6 develops the queen's knight and defends the pawn on e5.",
-      "Bc4 aims the light-squared bishop at the pawn on f7, the soft point in front of the king.",
-      "Nf6 develops the king's knight and attacks the pawn on e4.",
-      "Ng5 attacks the pawn on f7. Black should answer in the centre.",
-      "d5 attacks the bishop on c4 and meets the knight on g5 in the centre.",
-      "exd5 takes the pawn on d5. The pawn on d5 is now the target.",
-      "b5 attacks the bishop on c4 and gains space. Black does not take the pawn back with a piece yet.",
-      "Bf1 drops the light-squared bishop home, off the pawn on b5. The bishop will come back out once the queen has moved.",
-      "Qxd5 takes the pawn on d5 and develops the queen into the centre. She will be asked to move.",
-      "Nc3 develops the queen's knight and attacks the queen on d5.",
-      "Qc5 steps the queen off the knight and keeps her active. The knight on c3 now covers b5, so the pawn there can be taken.",
-      "Bxb5 takes the pawn on b5. The knight on c3 defends the bishop, so it is safe there.",
-      "Be7 develops the dark-squared bishop and prepares castling.",
-      "d3 supports the centre and frees the dark-squared bishop.",
-      "O-O brings the king to g8 and the rook to f8. Black is castled, and White still needs to castle."
+      "Bc4 aims the light-squared bishop at the pawn on f7, the soft square beside Black's king.",
+      "Nd4 jumps the knight into the centre and leaves the pawn on e5 undefended. Taking e5 walks into Black's trick.",
+      "Nxd4 calmly removes the knight instead of grabbing the bait on e5.",
+      "exd4 recaptures the knight and leaves a pawn on d4.",
+      "O-O brings the king to g1 and the rook to f1, keeping the king safe before striking back.",
+      "Bc5 develops the dark-squared bishop, leaving f7 defended only by the king.",
+      "Bxf7+ sacrifices the bishop on f7 with check, pulling the king out.",
+      "Kxf7 takes the bishop and walks the king onto f7.",
+      "Qh5+ checks the king on f7 and attacks the bishop on c5 at the same time.",
+      "g6 blocks the check from the queen.",
+      "Qxc5 wins the bishop on c5 and keeps the attack alive.",
+      "d6 pushes the pawn to defend the centre and attack the queen.",
+      "Qxd4 captures the pawn on d4 and centralises the queen.",
+      "Nf6 develops the king's knight, while White's queen controls the centre and Black's king stays exposed."
     ]
   },
   "it9": {
@@ -218,25 +218,25 @@
     ]
   },
   "it10": {
-    "intro": "Two Knights with an early pawn to d4: the centre pushes on, White's light-squared bishop takes on c6, and White castles.",
+    "intro": "Against the slow 3...h6, you do not drift. Strike in the centre at once with 4.d4, trade on c6, castle, and push e5 to claim the space Black gave away.",
     "notes": [
-      "e4 opens the game and frees the light-squared bishop, so that bishop can take up the diagonal in front of the black king.",
+      "e4 opens the game and frees the light-squared bishop.",
       "e5 meets White in the centre and frees the dark-squared bishop.",
       "Nf3 develops the king's knight and attacks the pawn on e5.",
       "Nc6 develops the queen's knight and defends the pawn on e5.",
-      "Bc4 aims the light-squared bishop at the pawn on f7, the soft point in front of the king.",
-      "Nf6 develops the king's knight and attacks the pawn on e4. White opens the centre at once.",
-      "d4 opens the centre immediately. White does not play the quiet pawn or the knight jump.",
-      "exd4 takes the pawn on d4 and accepts the open centre.",
-      "e5 kicks the knight on f6. White pushes past the pawn on d4 instead of taking it.",
-      "d5 attacks the bishop on c4 and claims the centre.",
-      "Bb5 steps the light-squared bishop off the pawn on d5 and attacks the knight on c6.",
-      "Ne4 steps the knight off the pawn on e5 and into the centre. This knight is Black's active piece.",
-      "Nxd4 takes the pawn on d4 and puts a knight in the centre. The earlier pawn push has done its job.",
-      "Bd7 develops the light-squared bishop and breaks any pin on the knight on c6.",
-      "Bxc6 takes the knight on c6. White is happy to trade the light-squared bishop for that knight.",
-      "bxc6 recaptures the bishop on c6. The c-pawns are doubled, and the b-file is half-open.",
-      "O-O brings the king to g1 and the rook to f1. The king is safe, and the knight on e4 is the piece to watch."
+      "Bc4 aims the light-squared bishop at the pawn on f7.",
+      "h6 stops a knight landing on g5, but spends a move without developing a piece.",
+      "d4 strikes in the centre immediately while Black is behind in development.",
+      "exd4 trades the central pawn and opens the e-file.",
+      "Nxd4 recaptures on d4 with an active central knight.",
+      "Nf6 develops the king's knight and attacks the pawn on e4.",
+      "Nc3 develops the queen's knight and defends the pawn on e4.",
+      "Bb4 develops the dark-squared bishop and pins the knight on c3.",
+      "Nxc6 trades knights on c6 and breaks up Black's queenside pawns.",
+      "bxc6 recaptures towards the centre with the b-pawn.",
+      "O-O brings the king to g1 and the rook to f1.",
+      "O-O brings the black king to g8 and the rook to f8.",
+      "e5 pushes the pawn forward to attack the knight on f6 and claim central space."
     ]
   }
 }

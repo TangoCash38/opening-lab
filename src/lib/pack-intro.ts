@@ -45,8 +45,8 @@ export const PACK_OPENING: Readonly<Record<string, readonly string[]>> = {
     "10 lines from Opening Lab. Practice with the green hint, then Test with none.",
   ],
   "italian-white": [
-    "The Italian Game is 1.e4 e5 2.Nf3 Nc6 3.Bc4. White meets …Bc5, the Two Knights, the Hungarian, …d6, and the Fried Liver with their own book replies.",
-    "10 lines from Opening Lab. Practice with the green hint, then Test with none.",
+    "The Italian Game is 1.e4 e5 2.Nf3 Nc6 3.Bc4. Meet …Bc5, the Two Knights, the Hungarian, …d6, the Fried Liver, the Blackburne Shilling, and …h6 with sound book replies.",
+    "All 10 lines are free from Opening Lab. Practice with the green hint until you recognise the positions, then Test with none.",
   ],
   "ruy-white": [
     "The Ruy Lopez is 1.e4 e5 2.Nf3 Nc6 3.Bb5. White pressures e5 by pinning the knight, then builds a Spanish centre with c3 and d4. The pack is distinct systems: Closed shell, Worrall, Classical, Bird, Cozio, Berlin, Exchange, Open, Marshall, Schliemann, Steinitz, Delayed Exchange, Arkhangelsk, Siesta, and Noah’s Ark.",

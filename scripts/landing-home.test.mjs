@@ -214,8 +214,8 @@ test("only packs with playable free lines are marked green", () => {
   for (const id of ["ckb1", "ckb3", "ckb5", "ot1", "ot2", "ot3", "ot4", "ot5", "ot6"]) {
     assert.match(packs, new RegExp(`id: "${id}"`));
   }
-  assert.match(catalog, /"caro-kann-black": \["ckb1"\]/);
-  assert.match(catalog, /"opening-traps": \["ot1"\]/);
+  assert.match(catalog, /"italian-white": \["it1",.*"it10"\]/);
+  assert.doesNotMatch(catalog, /"opening-traps": \["[^"]+"\]/);
   assert.doesNotMatch(catalog, /"caro-kann-black": \["ckb1", "ckb3"/);
   assert.doesNotMatch(catalog, /"opening-traps": \["ot1", "ot2"/);
   const recall = landing.match(/data-landing-recall[\s\S]*?<\/Link>/)?.[0] ?? "";

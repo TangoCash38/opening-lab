@@ -62,14 +62,14 @@ test("Slav Defence is a listed live pack: 10 educational lines, free sample sd1"
   const live = catalog.match(/LIVE_PACK_IDS = \[([^\]]+)\]/)?.[1] ?? "";
   assert.equal(visible.includes("slav-defence"), true);
   assert.equal(live.includes("slav-defence"), true);
-  assert.match(catalog, /"slav-defence": \["sd1"\]/);
+  assert.doesNotMatch(catalog, /"slav-defence": \["sd1"\]/);
   assert.doesNotMatch(catalog, /id === "slav-defence"/);
 
   const sampleBlock = catalog.slice(
     catalog.indexOf("FREE_SAMPLE_LINE_IDS"),
     catalog.indexOf("export function packHasPlayableFreeLines"),
   );
-  assert.match(sampleBlock, /"slav-defence": \["sd1"\]/);
+  assert.doesNotMatch(sampleBlock, /"slav-defence": \["[^"]+"\]/);
   assert.doesNotMatch(sampleBlock, /"sd2"/);
 
   assert.match(intro, /SLAV DEFENCE FOR BLACK/);
