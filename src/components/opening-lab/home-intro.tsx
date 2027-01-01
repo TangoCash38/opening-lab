@@ -237,7 +237,7 @@ export function LandingHome({
               {showBuyAll ? (
                 <section aria-labelledby="landing-buy-all">
                   <h2 id="landing-buy-all" className="sr-only">
-                    {t("On sale")}
+                    {t("Buy all")}
                   </h2>
                   <BuyAllOffer onBuy={onBuyAll} />
                 </section>
